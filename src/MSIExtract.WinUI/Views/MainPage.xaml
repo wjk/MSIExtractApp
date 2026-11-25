@@ -3,7 +3,36 @@
       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="d"
-      xmlns:local="using:MSIExtract"
-      xmlns:controls="using:MSIExtract.Controls">
-    <Grid />
+      d:DataContext="{StaticResource DesignTimeModel}"
+      xmlns:local="using:MSIExtract">
+    <Page.Resources>
+        <local:AppModel x:Key="DesignTimeModel" />
+    </Page.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <MenuBar Grid.Row="0">
+            <MenuBarItem Title="File" AccessKey="F">
+                <MenuFlyoutItem Text="Open..." AccessKey="O" Click="OpenMenuFlyoutItem_Click">
+                    <MenuFlyoutItem.KeyboardAccelerators>
+                        <KeyboardAccelerator Key="O" Modifiers="Control" />
+                    </MenuFlyoutItem.KeyboardAccelerators>
+                </MenuFlyoutItem>
+
+                <MenuFlyoutSubItem Text="Open Recent" AccessKey="R" x:Name="OpenRecentMenu" IsEnabled="False" />
+                <MenuFlyoutSeparator />
+
+                <MenuFlyoutItem Text="Exit" AccessKey="X" Click="ExitMenuFlyoutItem_Click" />
+            </MenuBarItem>
+
+            <MenuBarItem Title="Help" AccessKey="H">
+                <MenuFlyoutItem Text="Privacy Policy..." AccessKey="P" />
+                <MenuFlyoutItem Text="About" AccessKey="A" />
+            </MenuBarItem>
+        </MenuBar>
+    </Grid>
 </Page>

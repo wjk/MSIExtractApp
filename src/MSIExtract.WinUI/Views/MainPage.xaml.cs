@@ -1,6 +1,7 @@
 // Copyright (c) William Kent. All rights reserved.
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 
+using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 
 namespace MSIExtract.Views;
@@ -17,6 +18,75 @@ public sealed partial class MainPage : Page
     {
         this.InitializeComponent();
 
-        // TODO: Add your initialization logic here.
+        AppModel model = new AppModel();
+        this.DataContext = model;
+
+        model.PropertyChanged += this.Model_PropertyChanged;
+        this.FillOpenRecentMenu(model);
+    }
+
+    private void Model_PropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+    {
+        ArgumentNullException.ThrowIfNull(sender);
+
+        AppModel model = (AppModel)sender;
+        if (e.PropertyName == nameof(AppModel.SortedMRUEntries))
+        {
+            this.FillOpenRecentMenu(model);
+        }
+    }
+
+    private void FillOpenRecentMenu(AppModel model)
+    {
+        this.OpenRecentMenu.Items.Clear();
+
+        if (model.SortedMRUEntries.Any())
+        {
+            foreach (string path in model.SortedMRUEntries)
+            {
+                MenuFlyoutItem item = new MenuFlyoutItem();
+                item.Text = Path.GetFileName(path);
+                item.CommandParameter = path;
+                item.Click += this.OpenRecentMenuFlyoutItem_Click;
+                this.OpenRecentMenu.Items.Add(item);
+            }
+
+            this.OpenRecentMenu.Items.Add(new MenuFlyoutSeparator());
+
+            MenuFlyoutItem clearItem = new MenuFlyoutItem();
+            clearItem.Text = "Clear Menu";
+            clearItem.AccessKey = "C";
+            clearItem.Click += this.ClearRecentFilesMenuItem_Click;
+            this.OpenRecentMenu.Items.Add(clearItem);
+
+            this.OpenRecentMenu.IsEnabled = true;
+        }
+        else
+        {
+            this.OpenRecentMenu.IsEnabled = false;
+        }
+    }
+
+    private void ClearRecentFilesMenuItem_Click(object sender, RoutedEventArgs e)
+    {
+        AppModel model = (AppModel)this.DataContext;
+        model.ClearMRU();
+    }
+
+    private void OpenRecentMenuFlyoutItem_Click(object sender, RoutedEventArgs e)
+    {
+        MenuFlyoutItem item = (MenuFlyoutItem)sender;
+        AppModel model = (AppModel)this.DataContext;
+
+        model.MsiPath = (string)item.CommandParameter;
+    }
+
+    private void OpenMenuFlyoutItem_Click(object sender, RoutedEventArgs e)
+    {
+    }
+
+    private void ExitMenuFlyoutItem_Click(object sender, RoutedEventArgs e)
+    {
+        App.Current.Exit();
     }
 }
