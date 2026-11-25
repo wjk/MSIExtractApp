@@ -2,6 +2,12 @@
   "version": 1,
   "dependencies": {
     "net10.0-windows10.0.26100": {
+      "Dirkster.MRULib": {
+        "type": "Direct",
+        "requested": "[1.3.0, )",
+        "resolved": "1.3.0",
+        "contentHash": "PoAAwIgisBYWrTJjWHIMvB8FuQGqZI4GncvrN59VtjHBvxvIEEzFGxER5K00e4KSwCHdwn/s57DhP+aYLRbCnA=="
+      },
       "DotNet.ReproducibleBuilds": {
         "type": "Direct",
         "requested": "[1.2.39, )",
@@ -130,6 +136,52 @@
         "type": "Transitive",
         "resolved": "11.0.0",
         "contentHash": "U+Bv2qCYt6eONi+arSP0QIp4uTO6os6uceBsqiAwruZ+Wo2HrRhO/0tj38M9URJtS+4DhAtT3ka2TGNFYsnhyQ=="
+      },
+      "lessio": {
+        "type": "Project",
+        "dependencies": {
+          "DotNet.ReproducibleBuilds": "[1.2.39, )"
+        }
+      },
+      "msiextract.core": {
+        "type": "Project",
+        "dependencies": {
+          "DotNet.ReproducibleBuilds": "[1.2.39, )",
+          "LessIO": "[1.0.0, )",
+          "WixToolset.Dtf.Compression.Cab": "[1.0.0, )",
+          "WixToolset.Dtf.WindowsInstaller": "[1.0.0, )"
+        }
+      },
+      "shellcommandlib": {
+        "type": "Project",
+        "dependencies": {
+          "DotNet.ReproducibleBuilds": "[1.2.39, )"
+        }
+      },
+      "shmuelie.winrtserver": {
+        "type": "Project",
+        "dependencies": {
+          "DotNet.ReproducibleBuilds": "[1.2.39, )"
+        }
+      },
+      "wixtoolset.dtf.compression": {
+        "type": "Project",
+        "dependencies": {
+          "DotNet.ReproducibleBuilds": "[1.2.39, )"
+        }
+      },
+      "wixtoolset.dtf.compression.cab": {
+        "type": "Project",
+        "dependencies": {
+          "DotNet.ReproducibleBuilds": "[1.2.39, )",
+          "WixToolset.Dtf.Compression": "[1.0.0, )"
+        }
+      },
+      "wixtoolset.dtf.windowsinstaller": {
+        "type": "Project",
+        "dependencies": {
+          "DotNet.ReproducibleBuilds": "[1.2.39, )"
+        }
       }
     },
     "net10.0-windows10.0.26100/win-arm64": {

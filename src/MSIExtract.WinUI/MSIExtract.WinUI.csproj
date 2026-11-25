@@ -30,6 +30,11 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="2.7.0" />
     <PackageReference Include="Microsoft.WindowsAppSDK.Runtime" Version="2.7.0" />
+    <PackageReference Include="Dirkster.MRULib" Version="1.3.0" />
+
+    <ProjectReference Include="..\MSIExtract.Core\MSIExtract.Core.csproj" />
+    <ProjectReference Include="..\ShellCommandLib\ShellCommandLib.csproj" />
+    <ProjectReference Include="..\Shmuelie.WinRTServer\Shmuelie.WinRTServer.csproj" />
   </ItemGroup>
 
   <ItemGroup>
