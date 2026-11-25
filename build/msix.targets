@@ -23,6 +23,8 @@
     <AppxBundlePlatforms>x64|ARM64</AppxBundlePlatforms>
     <AppxBundle>Always</AppxBundle>
     <SDKVersion>10.0</SDKVersion>
+
+    <DefineConstants>MICROSOFT_WINDOWSAPPSDK_DEPLOYMENTMANAGER_AUTO_INITIALIZE_OPTIONS_ONERRORSHOWUI;$(DefineConstants)</DefineConstants>
   </PropertyGroup>
 
   <PropertyGroup>
