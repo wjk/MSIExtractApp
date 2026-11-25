@@ -3,7 +3,7 @@
 
 using Microsoft.UI.Xaml;
 
-namespace MSIExtract.WinUI;
+namespace MSIExtract.Views;
 
 /// <summary>
 /// The application window. This hosts a Frame that displays pages. Add your

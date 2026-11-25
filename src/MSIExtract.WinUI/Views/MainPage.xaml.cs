@@ -3,7 +3,7 @@
 
 using Microsoft.UI.Xaml.Controls;
 
-namespace MSIExtract.WinUI;
+namespace MSIExtract.Views;
 
 /// <summary>
 /// The main content page displayed inside the application window.

@@ -9,12 +9,9 @@ using Microsoft.UI.Xaml.Input;
 using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Navigation;
 using Microsoft.UI.Xaml.Shapes;
+using MSIExtract.Views;
 
-using Windows.ApplicationModel;
-using Windows.Foundation;
-using Windows.Foundation.Collections;
-
-namespace MSIExtract.WinUI;
+namespace MSIExtract;
 
 /// <summary>
 /// Provides application-specific behavior to supplement the default Application class.
