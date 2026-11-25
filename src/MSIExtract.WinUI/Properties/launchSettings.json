@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "MSIExtract.WinUI (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "MSIExtract.WinUI (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
