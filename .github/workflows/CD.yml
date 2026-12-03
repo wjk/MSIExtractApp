@@ -116,7 +116,7 @@ jobs:
                 output-file: bin/MSIExtract.spdx.json
 
             - name: Upload Release Assets
-              uses: softprops/action-gh-release@v3.0.4
+              uses: softprops/action-gh-release@v3.0.5
               with:
                 draft: true
                 name: 'MSI Viewer ${{ steps.update_version.outputs.version_no_v }}'
