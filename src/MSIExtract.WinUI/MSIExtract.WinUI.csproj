@@ -38,6 +38,7 @@
 
   <ItemGroup>
     <Content Include="Assets\AppIcon.ico" />
+    <PRIResource Include="Strings\**\*.resjson" />
   </ItemGroup>
 
   <ItemGroup>

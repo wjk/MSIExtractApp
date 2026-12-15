@@ -4,13 +4,14 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="d"
       d:DataContext="{StaticResource DesignTimeModel}"
-      xmlns:local="using:MSIExtract">
+      xmlns:local="using:MSIExtract" xmlns:views="using:MSIExtract.Views">
     <Page.Resources>
         <local:AppModel x:Key="DesignTimeModel" />
     </Page.Resources>
 
     <Grid>
         <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
@@ -34,5 +35,11 @@
                 <MenuFlyoutItem Text="About" AccessKey="A" />
             </MenuBarItem>
         </MenuBar>
+
+        <views:FilePicker FilePath="{x:Bind ((local:AppModel)DataContext).MsiPath, Mode=TwoWay}"
+                          Header="File:" HorizontalAlignment="Stretch" Grid.Row="1" Margin="8 4"
+                          OpenDialogFilter="MSI Files|.msi;.msm" OpenDialogIdentifier="OpenMSIFileDialog" />
+
+        <Grid Grid.Row="2" />
     </Grid>
 </Page>

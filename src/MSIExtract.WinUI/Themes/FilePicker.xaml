@@ -1,0 +1,32 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="using:MSIExtract"
+                    xmlns:views="using:MSIExtract.Views">
+    <Style TargetType="views:FilePicker">
+        <Setter Property="IsTabStop" Value="False" />
+
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="views:FilePicker">
+                    <Grid Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                          BorderThickness="{TemplateBinding BorderThickness}"
+                          Margin="{TemplateBinding Margin}" Padding="{TemplateBinding Padding}">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Column="0" Margin="0 4 8 0" VerticalAlignment="Top" Text="{TemplateBinding Header}" />
+                        <TextBlock Name="PART_PathText" Grid.Column="1" HorizontalAlignment="Stretch"
+                                   VerticalAlignment="Top" HorizontalTextAlignment="Start" TextWrapping="WrapWholeWords"
+                                   Margin="0 4 4 0" Text="{TemplateBinding FilePath}" />
+
+                        <!-- The text is set in code, since WinUI XAML cannot load strings from PRI files. -->
+                        <Button Name="PART_ChooseButton" Grid.Column="2" VerticalAlignment="Top" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>
