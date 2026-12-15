@@ -21,6 +21,7 @@
     <WindowsAppSDKSelfContained>false</WindowsAppSDKSelfContained>
 
     <PublishAot>true</PublishAot>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 
     <EnableMsixTooling>true</EnableMsixTooling>
     <!-- N.B. This must be kept in sync with the Package/Publisher/@Identity attribute in Package.appxmanifest -->
