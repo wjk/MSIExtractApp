@@ -122,12 +122,9 @@ public sealed partial class FilePicker : Control
         this.chooseButton.Content = manager.MainResourceMap.GetSubtree("/UIStrings").GetValue("FilePickerChooseButtonText").ValueAsString;
     }
 
-    private void ChooseButton_Click(object sender, RoutedEventArgs e)
+    private async void ChooseButton_Click(object sender, RoutedEventArgs e)
     {
-        // The below call is not awaited (this cannot be awaited because Click handlers cannot be async).
-#pragma warning disable CS4014
-        this.ShowOpenFileDialog();
-#pragma warning restore CS4014
+        await this.ShowOpenFileDialog();
     }
 
     /// <summary>
@@ -142,7 +139,6 @@ public sealed partial class FilePicker : Control
     public async Task ShowOpenFileDialog()
     {
         FileOpenPicker picker = new FileOpenPicker(this.XamlRoot.ContentIslandEnvironment.AppWindowId);
-        picker.SuggestedStartLocation = PickerLocationId.DocumentsLibrary;
         picker.SettingsIdentifier = this.OpenDialogIdentifier;
 
         if (string.IsNullOrWhiteSpace(this.OpenDialogFilter))
