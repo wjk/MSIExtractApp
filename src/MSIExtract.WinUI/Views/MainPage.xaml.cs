@@ -81,8 +81,9 @@ public sealed partial class MainPage : Page
         model.MsiPath = (string)item.CommandParameter;
     }
 
-    private void OpenMenuFlyoutItem_Click(object sender, RoutedEventArgs e)
+    private async void OpenMenuFlyoutItem_Click(object sender, RoutedEventArgs e)
     {
+        await this.filePicker.ShowOpenFileDialog();
     }
 
     private void ExitMenuFlyoutItem_Click(object sender, RoutedEventArgs e)
