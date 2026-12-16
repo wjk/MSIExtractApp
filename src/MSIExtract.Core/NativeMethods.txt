@@ -1,0 +1,4 @@
+IStorage
+StgOpenStorage
+StgIsStorageFile
+STGTY
