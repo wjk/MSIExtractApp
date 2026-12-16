@@ -43,12 +43,6 @@
         "resolved": "10.0.28000.2957",
         "contentHash": "nTsRheC9AO+if3BykWkRJ4QXkIMfkqufnBFPIcSEOj7rnX60fqiGrORnxzVFnIXJvsMIjlDOvs/K5EzMLA2RKQ=="
       },
-      "Microsoft.Windows.SDK.BuildTools.MSIX": {
-        "type": "Direct",
-        "requested": "[1.7.261102100, )",
-        "resolved": "1.7.261102100",
-        "contentHash": "2iMu69T4eSxcwmI6zMPDt7nAVL2dL+G3XXRIz0cYnwej3qmP8pg/CLyxrvD7T8YSxyQrTJnO8zgafzHXDCijSA=="
-      },
       "Microsoft.Windows.SDK.BuildTools.WinApp": {
         "type": "Direct",
         "requested": "[0.8.0, )",
@@ -120,6 +114,11 @@
           "Microsoft.Windows.SDK.Win32Metadata": "71.0.45-preview",
           "Microsoft.Windows.WDK.Win32Metadata": "0.13.25-experimental"
         }
+      },
+      "Microsoft.Windows.SDK.BuildTools.MSIX": {
+        "type": "Transitive",
+        "resolved": "1.7.251221100",
+        "contentHash": "f4aIZJ0NUth2403oxrpR+9rxVzZVI6dabqB21u8ncnk8eJAKCs9m77E4iYAnvP1YwrRe4axz3f8+yUcttNSfEA=="
       },
       "Microsoft.Windows.SDK.Win32Docs": {
         "type": "Transitive",
