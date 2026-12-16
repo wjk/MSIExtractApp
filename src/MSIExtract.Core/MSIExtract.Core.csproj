@@ -15,6 +15,8 @@
     <ProjectReference Include="..\LessIO\LessIO.csproj" />
     <ProjectReference Include="..\WixToolset.Dtf.Compression.Cab\WixToolset.Dtf.Compression.Cab.csproj" />
     <ProjectReference Include="..\WixToolset.Dtf.WindowsInstaller\WixToolset.Dtf.WindowsInstaller.csproj" />
+
+    <PackageReference Include="Microsoft.Windows.CSWin32" Version="0.3.371" />
   </ItemGroup>
 
 </Project>
