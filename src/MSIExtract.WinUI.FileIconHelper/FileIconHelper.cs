@@ -52,7 +52,7 @@ public sealed class FileIconHelper
                 NativeMethods.GetObject(lease.Value, Marshal.SizeOf<BITMAP>(), &header);
             }
 
-            int bufferSize = header.bmWidth * header.bmHeight * header.bmBitsPixel * 8;
+            int bufferSize = header.bmWidth * header.bmHeight * (header.bmBitsPixel / 8);
             byte[] buffer = new byte[bufferSize];
 
             fixed (byte* bufferPtr = buffer)
@@ -62,7 +62,7 @@ public sealed class FileIconHelper
             }
 
             WriteableBitmap bitmap = new WriteableBitmap(size, size);
-            bitmap.SetSource(new MemoryStream(buffer).AsRandomAccessStream());
+            bitmap.PixelBuffer.AsStream().Write(buffer);
             NativeMethods.DeleteDC(hDC);
 
             return bitmap;
