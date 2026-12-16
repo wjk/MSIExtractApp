@@ -1,3 +1,4 @@
 ﻿{
-  "FilePickerChooseButtonText": "Choose..."
+  "FilePickerChooseButtonText": "Choose...",
+  "FilePickerBlankPathText": "<None>"
 }
