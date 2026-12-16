@@ -33,6 +33,7 @@
   <Project Path="MSIExtract.Core/MSIExtract.Core.csproj">
     <Platform Solution="*|ARM64" Project="ARM64" />
   </Project>
+  <Project Path="MSIExtract.WinUI.FileIconHelper/MSIExtract.WinUI.FileIconHelper.csproj" />
   <Project Path="MSIExtract.WinUI/MSIExtract.WinUI.csproj" Id="0f094a77-8c8a-49c7-922c-7d69555882ce">
     <Platform Solution="*|ARM64" Project="ARM64" />
     <Platform Solution="*|x64" Project="x64" />

@@ -1,0 +1,10 @@
+GetDIBits
+GetObject
+BITMAP
+CreateCompatibleDC
+DeleteDC
+SelectObject
+
+SHCreateItemFromParsingName
+IShellItem2
+IShellItemImageFactory
