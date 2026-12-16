@@ -32,7 +32,7 @@
 
             <MenuBarItem Title="Help" AccessKey="H">
                 <MenuFlyoutItem Text="Privacy Policy..." AccessKey="P" Click="PrivacyPolicyMenuFlyoutItem_Click" />
-                <MenuFlyoutItem Text="About" AccessKey="A" />
+                <MenuFlyoutItem Text="About" AccessKey="A" Click="AboutMenuFlyoutItem_Click" />
             </MenuBarItem>
         </MenuBar>
 

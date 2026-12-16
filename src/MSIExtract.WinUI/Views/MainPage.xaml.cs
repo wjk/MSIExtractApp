@@ -105,4 +105,11 @@ public sealed partial class MainPage : Page
         startInfo.UseShellExecute = true;
         Process.Start(startInfo)?.Dispose();
     }
+
+    private async void AboutMenuFlyoutItem_Click(object sender, RoutedEventArgs e)
+    {
+        AboutDialog dialog = new AboutDialog();
+        dialog.XamlRoot = this.XamlRoot;
+        await dialog.ShowAsync();
+    }
 }
