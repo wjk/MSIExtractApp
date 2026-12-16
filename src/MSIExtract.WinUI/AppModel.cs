@@ -96,7 +96,6 @@ namespace MSIExtract
                 this.OnPropertyChanged(nameof(this.Files));
                 this.OnPropertyChanged(nameof(this.Tables));
                 this.OnPropertyChanged(nameof(this.MRUModel));
-                this.OnPropertyChanged(nameof(this.SortedMRUEntries));
             }
         }
 
@@ -147,19 +146,6 @@ namespace MSIExtract
         public IMRUListViewModel MRUModel { get; }
 
         /// <summary>
-        /// Gets an array of the paths in the <see cref="MRUModel"/>, sorted by their last access time.
-        /// </summary>
-        public string[] SortedMRUEntries
-        {
-            get
-            {
-                IMRUEntryViewModel[] paths = this.MRUModel.Entries.Values.ToArray();
-                paths.Sort((lhs, rhs) => lhs.LastUpdate.CompareTo(rhs.LastUpdate));
-                return paths.Select(value => value.File.Path).ToArray();
-            }
-        }
-
-        /// <summary>
         /// Removes all entries from the <see cref="MRUModel"/>.
         /// </summary>
         public void ClearMRU()
@@ -168,7 +154,6 @@ namespace MSIExtract
             this.SaveMRU();
 
             this.OnPropertyChanged(nameof(this.MRUModel));
-            this.OnPropertyChanged(nameof(this.SortedMRUEntries));
         }
 
         /// <summary>
@@ -183,7 +168,6 @@ namespace MSIExtract
             this.SaveMRU();
 
             this.OnPropertyChanged(nameof(this.MRUModel));
-            this.OnPropertyChanged(nameof(this.SortedMRUEntries));
         }
 
         private void SaveMRU()
