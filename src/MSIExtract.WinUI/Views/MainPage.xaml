@@ -38,7 +38,7 @@
 
         <views:FilePicker x:Name="filePicker" FilePath="{x:Bind ((local:AppModel)DataContext).MsiPath, Mode=TwoWay}"
                           Header="File:" HorizontalAlignment="Stretch" Grid.Row="1" Margin="8 4"
-                          OpenDialogFilter="MSI Files|.msi;.msm" OpenDialogIdentifier="OpenMSIFileDialog" />
+                          OpenDialogFilter="MSI Files (*.msi, *.msm)|.msi;.msm" OpenDialogIdentifier="OpenMSIFileDialog" />
 
         <Grid Grid.Row="2" />
     </Grid>
