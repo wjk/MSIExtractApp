@@ -23,7 +23,7 @@ public sealed class FileIconHelper
     /// Gets the icon for a given file <paramref name="path"/>, as displayed in File Explorer.
     /// </summary>
     /// <param name="path">
-    /// THe path to a file.
+    /// The path to a file.
     /// </param>
     /// <param name="size">
     /// The size of the icon to return, in physical pixels. The resulting <see cref="BitmapSource"/>
@@ -77,7 +77,7 @@ public sealed class FileIconHelper
     /// Gets the icon for a given file <paramref name="path"/>, as displayed in File Explorer.
     /// </summary>
     /// <param name="path">
-    /// THe path to a file.
+    /// The path to a file.
     /// </param>
     /// <param name="logicalSize">
     /// The size of the icon to return, in logical pixels.
