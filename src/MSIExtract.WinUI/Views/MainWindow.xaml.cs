@@ -18,10 +18,6 @@ public sealed partial class MainWindow : Window
     public MainWindow()
     {
         this.InitializeComponent();
-
-        this.ExtendsContentIntoTitleBar = true;
-        this.SetTitleBar(this.AppTitleBar);
-
         this.AppWindow.SetIcon("Assets/AppIcon.ico");
 
         // Navigate the root frame to the main page on startup.
