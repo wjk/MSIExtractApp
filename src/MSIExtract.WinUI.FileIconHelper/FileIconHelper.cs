@@ -38,7 +38,7 @@ public sealed class FileIconHelper
         hr.ThrowOnFailure();
 
         IShellItemImageFactory imageFactory = (IShellItemImageFactory)item;
-        imageFactory.GetImage(new SIZE(size, size), SIIGBF.SIIGBF_RESIZETOFIT | SIIGBF.SIIGBF_ICONONLY | SIIGBF.SIIGBF_INCACHEONLY, out DeleteObjectHBITMAPSafeHandle? bitmapHandle);
+        imageFactory.GetImage(new SIZE(size, size), SIIGBF.SIIGBF_RESIZETOFIT | SIIGBF.SIIGBF_ICONONLY, out DeleteObjectHBITMAPSafeHandle? bitmapHandle);
 
         if (bitmapHandle != null)
         {
@@ -57,11 +57,12 @@ public sealed class FileIconHelper
 
             fixed (byte* bufferPtr = buffer)
             {
-                NativeMethods.GetDIBits(hDC, bitmapHandle, 0, Convert.ToUInt32(header.bmHeight), bufferPtr, null, DIB_USAGE.DIB_RGB_COLORS);
+                BITMAPINFO info; // Unused, but it must be present or we'll crash.
+                NativeMethods.GetDIBits(hDC, bitmapHandle, 0, Convert.ToUInt32(header.bmHeight), bufferPtr, &info, DIB_USAGE.DIB_RGB_COLORS);
             }
 
             WriteableBitmap bitmap = new WriteableBitmap(size, size);
-            bitmap.PixelBuffer.AsStream().Write(buffer);
+            bitmap.SetSource(new MemoryStream(buffer).AsRandomAccessStream());
             NativeMethods.DeleteDC(hDC);
 
             return bitmap;
