@@ -36,6 +36,8 @@
     <ProjectReference Include="..\MSIExtract.Core\MSIExtract.Core.csproj" />
     <ProjectReference Include="..\ShellCommandLib\ShellCommandLib.csproj" />
     <ProjectReference Include="..\Shmuelie.WinRTServer\Shmuelie.WinRTServer.csproj" />
+
+    <ProjectReference Include="..\MSIExtract.WinUI.FileIconHelper\MSIExtract.WinUI.FileIconHelper.csproj" />
   </ItemGroup>
 
   <ItemGroup>

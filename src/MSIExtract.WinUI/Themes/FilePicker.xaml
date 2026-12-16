@@ -18,17 +18,20 @@
                           Margin="{TemplateBinding Margin}" Padding="{TemplateBinding Padding}">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="Auto" />
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
 
                         <TextBlock Grid.Column="0" Margin="0 4 8 0" VerticalAlignment="Top" Text="{TemplateBinding Header}" />
-                        <TextBlock Name="PART_PathText" Grid.Column="1" HorizontalAlignment="Stretch"
+                        <Image Name="PART_Icon" Grid.Column="1" Margin="0 7 4 0" Width="16" Height="16" VerticalAlignment="Top" />
+
+                        <TextBlock Name="PART_PathText" Grid.Column="2" HorizontalAlignment="Stretch"
                                    VerticalAlignment="Top" HorizontalTextAlignment="Start" TextWrapping="WrapWholeWords"
                                    Margin="0 4 4 0" Text="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=FilePath, Converter={StaticResource FilePickerFallbackStringConverter}}" />
 
                         <!-- The text is set in code, since WinUI XAML cannot load strings from PRI files. -->
-                        <Button Name="PART_ChooseButton" Grid.Column="2" VerticalAlignment="Top" />
+                        <Button Name="PART_ChooseButton" Grid.Column="3" VerticalAlignment="Top" />
                     </Grid>
                 </ControlTemplate>
             </Setter.Value>

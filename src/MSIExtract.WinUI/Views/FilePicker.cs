@@ -12,12 +12,15 @@ namespace MSIExtract.Views;
 /// Displays a control to pick a file.
 /// </summary>
 [TemplatePart(Name = PART_ChooseButton, Type = typeof(Button))]
+[TemplatePart(Name = PART_Icon, Type = typeof(Image))]
 [SuppressMessage("StyleCop.CSharp.NamingRules", "SA1310:Field names should not contain underscore", Justification = "PART_ prefix is conventional for specifying names of template parts")]
 public sealed partial class FilePicker : Control
 {
     private const string PART_ChooseButton = "PART_ChooseButton";
+    private const string PART_Icon = "PART_Icon";
 
     private Button? chooseButton;
+    private Image? icon;
 
     /// <summary>
     /// Provides identity for the <see cref="Header"/> dependency property.
@@ -29,7 +32,7 @@ public sealed partial class FilePicker : Control
     /// Provides identity for the <see cref="FilePath"/> dependency property.
     /// </summary>
     public static readonly DependencyProperty FilePathProperty =
-        DependencyProperty.Register(nameof(FilePath), typeof(string), typeof(FilePicker), new PropertyMetadata(null));
+        DependencyProperty.Register(nameof(FilePath), typeof(string), typeof(FilePicker), new PropertyMetadata(null, OnFilePathChanged));
 
     /// <summary>
     /// Provides identity for the <see cref="OpenDialogFilter"/> dependency property.
@@ -97,11 +100,36 @@ public sealed partial class FilePicker : Control
     protected override void OnApplyTemplate()
     {
         base.OnApplyTemplate();
+
         this.chooseButton = (Button)this.GetTemplateChild(PART_ChooseButton);
         this.chooseButton.Click += this.ChooseButton_Click;
 
+        this.icon = (Image)this.GetTemplateChild(PART_Icon);
+        this.UpdateIcon();
+
         ResourceManager manager = new ResourceManager();
         this.chooseButton.Content = manager.MainResourceMap.GetSubtree("/UIStrings").GetValue("FilePickerChooseButtonText").ValueAsString;
+    }
+
+    private static void OnFilePathChanged(DependencyObject d, DependencyPropertyChangedEventArgs e)
+    {
+        ((FilePicker)d).UpdateIcon();
+    }
+
+    private void UpdateIcon()
+    {
+        if (this.icon != null)
+        {
+            if (!string.IsNullOrEmpty(this.FilePath))
+            {
+                this.icon.Source = FileIconHelper.GetIconForFile(this.FilePath, (int)Math.Round(this.icon.Width), this.icon.XamlRoot);
+                this.icon.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                this.icon.Visibility = Visibility.Collapsed;
+            }
+        }
     }
 
     private async void ChooseButton_Click(object sender, RoutedEventArgs e)
