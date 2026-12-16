@@ -31,7 +31,11 @@ using System.IO.Packaging;
 using System.Linq;
 using System.Threading;
 using LessIO;
-using MSIExtract.OleStorage;
+using Windows.Win32;
+using Windows.Win32.Foundation;
+using Windows.Win32.System.Com;
+using Windows.Win32.System.Com.StructuredStorage;
+
 using WixToolset.Dtf.Compression;
 using WixToolset.Dtf.Compression.Cab;
 using WixToolset.Dtf.WindowsInstaller;
@@ -450,7 +454,7 @@ namespace MSIExtract.Msi
             return localCabFiles;
         }
 
-        public static void ExtractCabFromPackage(Path destCabPath, string cabName, Database inputDatabase, LessIO.Path msiPath)
+        public static unsafe void ExtractCabFromPackage(Path destCabPath, string cabName, Database inputDatabase, LessIO.Path msiPath)
         {
             //NOTE: checking inputDatabase.TableExists("_Streams") here is not accurate. It reports that it doesn't exist at times when it is perfectly queryable. So we actually try it and look for a specific exception:
             //NOTE: we do want to tryStreams. It is more reliable when available and AFAICT it always /should/ be there according to the docs but isn't.
@@ -472,28 +476,36 @@ namespace MSIExtract.Msi
                 }
             }
 
-            using (var stg = new OleStorageFile(msiPath))
+            NativeMethods.StgOpenStorage(msiPath.FullPathString, null, STGM.STGM_READ, null, 0, out IStorage storage).ThrowOnFailure();
+            storage.EnumElements(out IEnumSTATSTG ppEnum);
+
+            uint fetched;
+            STATSTG stat;
+            ppEnum.Next(1, &stat, &fetched);
+            while (fetched > 0)
             {
-                // MSIs do exist with >1. If we use the ExtractCabFromPackageTraditionalWay (via _Streams table) then it handles that. If we are using this fallback approach, multiple cabs is a bad sign!
-                Debug.Assert(CountCabs(stg) == 1, string.Format("Expected 1 cab, but found {0}.", CountCabs(stg)));
-                foreach (var strm in stg.GetStreams())
+                if (stat.type == (uint)STGTY.STGTY_STREAM)
                 {
-                    using (var bits = strm.GetStream(FileMode.Open, FileAccess.Read))
+                    storage.OpenStream(stat.pwcsName, null, STGM.STGM_READ, 0, out IStream stream);
+                    if (IsCabStream(stream))
                     {
-                        if (OleStorageFile.IsCabStream(bits))
-                        {
-                            Trace.WriteLine(String.Format("Found CAB bits in stream. Assuming it is for cab {0}.", destCabPath));
-                            Func<byte[], int> streamReader = destBuffer => bits.Read(destBuffer, 0, destBuffer.Length);
-                            CopyStreamToFile(streamReader, destCabPath);
-                        }
+                        Trace.WriteLine($"Found CAB bits in stream. Assuming it is for cab {destCabPath}.");
+
+                        Func<byte[], int> streamReader = destBuffer => stream.Read(destBuffer);
+                        CopyStreamToFile(streamReader, destCabPath);
                     }
                 }
             }
         }
 
-        private static int CountCabs(OleStorageFile stg)
+        private static bool IsCabStream(IStream stream)
         {
-            return stg.GetStreams().Count(strm => OleStorageFile.IsCabStream((StreamInfo)strm));
+            byte[] buffer = new byte[4];
+            HRESULT hr = stream.Read(buffer);
+            if (!hr.Succeeded) return false;
+
+            byte[] magic = "MSCF".ToCharArray().Select(x => (byte)x).ToArray();
+            return magic.SequenceEqual(buffer);
         }
 
         /// <summary>
