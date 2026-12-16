@@ -495,6 +495,8 @@ namespace MSIExtract.Msi
                         CopyStreamToFile(streamReader, destCabPath);
                     }
                 }
+
+                ppEnum.Next(1, &stat, &fetched);
             }
         }
 
