@@ -4,6 +4,8 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 
+using MRULib.MRU.Interfaces;
+
 namespace MSIExtract.Views;
 
 /// <summary>
@@ -30,7 +32,7 @@ public sealed partial class MainPage : Page
         ArgumentNullException.ThrowIfNull(sender);
 
         AppModel model = (AppModel)sender;
-        if (e.PropertyName == nameof(AppModel.SortedMRUEntries))
+        if (e.PropertyName == nameof(AppModel.MRUModel))
         {
             this.FillOpenRecentMenu(model);
         }
@@ -40,13 +42,17 @@ public sealed partial class MainPage : Page
     {
         this.OpenRecentMenu.Items.Clear();
 
-        if (model.SortedMRUEntries.Any())
+        if (model.MRUModel.Entries.Any())
         {
-            foreach (string path in model.SortedMRUEntries)
+            var entries = model.MRUModel.Entries.Values.ToList();
+            entries.Sort((lhs, rhs) => lhs.LastUpdate.CompareTo(rhs.LastUpdate));
+            entries.Reverse();
+
+            foreach (IMRUEntryViewModel? entry in entries)
             {
                 MenuFlyoutItem item = new MenuFlyoutItem();
-                item.Text = Path.GetFileName(path);
-                item.CommandParameter = path;
+                item.Text = Path.GetFileName(entry.File.Path);
+                item.CommandParameter = entry.File.Path;
                 item.Click += this.OpenRecentMenuFlyoutItem_Click;
                 this.OpenRecentMenu.Items.Add(item);
             }
