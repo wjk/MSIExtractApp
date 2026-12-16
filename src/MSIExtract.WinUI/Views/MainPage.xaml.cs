@@ -1,6 +1,8 @@
 // Copyright (c) William Kent. All rights reserved.
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 
+using System.Diagnostics;
+
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 
@@ -95,5 +97,12 @@ public sealed partial class MainPage : Page
     private void ExitMenuFlyoutItem_Click(object sender, RoutedEventArgs e)
     {
         App.Current.Exit();
+    }
+
+    private void PrivacyPolicyMenuFlyoutItem_Click(object sender, RoutedEventArgs e)
+    {
+        ProcessStartInfo startInfo = new ProcessStartInfo("https://github.com/wjk/MSIExtractApp/blob/main/legal/PrivacyPolicy.md");
+        startInfo.UseShellExecute = true;
+        Process.Start(startInfo)?.Dispose();
     }
 }
