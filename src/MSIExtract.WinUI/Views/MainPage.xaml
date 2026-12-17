@@ -4,7 +4,7 @@
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="d"
       d:DataContext="{StaticResource DesignTimeModel}"
-      xmlns:local="using:MSIExtract" xmlns:views="using:MSIExtract.Views">
+      xmlns:local="using:MSIExtract" xmlns:views="using:MSIExtract.Views" xmlns:controls="using:MSIExtract.Controls">
     <Page.Resources>
         <local:AppModel x:Key="DesignTimeModel" />
     </Page.Resources>
@@ -36,9 +36,9 @@
             </MenuBarItem>
         </MenuBar>
 
-        <views:FilePicker x:Name="filePicker" FilePath="{x:Bind ((local:AppModel)DataContext).MsiPath, Mode=TwoWay}"
-                          Header="File:" HorizontalAlignment="Stretch" Grid.Row="1" Margin="8 4"
-                          OpenDialogFilter="MSI Files (*.msi, *.msm)|.msi;.msm" OpenDialogIdentifier="OpenMSIFileDialog" />
+        <controls:FilePicker x:Name="filePicker" FilePath="{x:Bind ((local:AppModel)DataContext).MsiPath, Mode=TwoWay}"
+                             Header="File:" HorizontalAlignment="Stretch" Grid.Row="1" Margin="8 4"
+                             OpenDialogFilter="MSI Files (*.msi, *.msm)|.msi;.msm" OpenDialogIdentifier="OpenMSIFileDialog" />
 
         <Grid Grid.Row="2" />
     </Grid>

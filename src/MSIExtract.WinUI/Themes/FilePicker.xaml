@@ -1,18 +1,17 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:local="using:MSIExtract"
-                    xmlns:views="using:MSIExtract.Views"
-                    xmlns:converters="using:MSIExtract.Views.ValueConverters">
-    <converters:FallbackStringValueConverter x:Key="FilePickerFallbackStringConverter"
-                                             LocalizedFallbackStringResourceMap="UIStrings"
-                                             LocalizedFallbackStringResourceKey="FilePickerBlankPathText" />
+                    xmlns:controls="using:MSIExtract.Controls">
+    <controls:FallbackStringValueConverter x:Key="FilePickerFallbackStringConverter"
+                                           LocalizedFallbackStringResourceMap="UIStrings"
+                                           LocalizedFallbackStringResourceKey="FilePickerBlankPathText" />
 
-    <Style TargetType="views:FilePicker">
+    <Style TargetType="controls:FilePicker">
         <Setter Property="IsTabStop" Value="False" />
 
         <Setter Property="Template">
             <Setter.Value>
-                <ControlTemplate TargetType="views:FilePicker">
+                <ControlTemplate TargetType="controls:FilePicker">
                     <Grid Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
                           BorderThickness="{TemplateBinding BorderThickness}"
                           Margin="{TemplateBinding Margin}" Padding="{TemplateBinding Padding}">

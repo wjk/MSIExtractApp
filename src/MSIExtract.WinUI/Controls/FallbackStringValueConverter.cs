@@ -4,7 +4,7 @@
 using Microsoft.UI.Xaml.Data;
 using Microsoft.Windows.ApplicationModel.Resources;
 
-namespace MSIExtract.Views.ValueConverters;
+namespace MSIExtract.Controls;
 
 /// <summary>
 /// A value converter that specifies a (possibly localized) backup

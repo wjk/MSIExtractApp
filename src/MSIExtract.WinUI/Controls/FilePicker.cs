@@ -6,7 +6,7 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.Windows.ApplicationModel.Resources;
 using Microsoft.Windows.Storage.Pickers;
 
-namespace MSIExtract.Views;
+namespace MSIExtract.Controls;
 
 /// <summary>
 /// Displays a control to pick a file.
