@@ -259,8 +259,8 @@
         "dependencies": {
           "DotNet.ReproducibleBuilds": "[1.2.39, )",
           "Microsoft.Windows.CSWin32": "[0.3.371, )",
-          "Microsoft.Windows.SDK.BuildTools": "[*, )",
-          "Microsoft.WindowsAppSDK": "[*, )"
+          "Microsoft.Windows.SDK.BuildTools": "[10.0.28000.*, )",
+          "Microsoft.WindowsAppSDK": "[2.7.2, )"
         }
       },
       "shellcommandlib": {
