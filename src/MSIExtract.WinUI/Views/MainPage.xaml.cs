@@ -70,12 +70,19 @@ public sealed partial class MainPage : Page
             entries.Sort((lhs, rhs) => lhs.LastUpdate.CompareTo(rhs.LastUpdate));
             entries.Reverse();
 
+            int index = 1;
             foreach (IMRUEntryViewModel? entry in entries)
             {
                 MenuFlyoutItem item = new MenuFlyoutItem();
                 item.Text = Path.GetFileName(entry.File.Path);
                 item.CommandParameter = entry.File.Path;
                 item.Click += this.OpenRecentMenuFlyoutItem_Click;
+
+                if (index < 10)
+                {
+                    item.AccessKey = FormattableString.Invariant($"{index++}");
+                }
+
                 this.OpenRecentMenu.Items.Add(item);
             }
 
