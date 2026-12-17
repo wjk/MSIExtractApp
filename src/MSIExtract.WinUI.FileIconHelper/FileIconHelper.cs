@@ -92,6 +92,8 @@ public sealed class FileIconHelper
     public static BitmapSource? GetIconForFile(string path, int logicalSize, XamlRoot targetRoot)
     {
         int physicalSize = (int)Math.Round(logicalSize * targetRoot.ContentIslandEnvironment.DisplayScale);
+        physicalSize = Math.Min(physicalSize, 256);
+
         return GetIconForFile(path, physicalSize);
     }
 }
