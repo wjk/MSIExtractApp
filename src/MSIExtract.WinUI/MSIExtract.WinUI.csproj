@@ -3,6 +3,7 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
     <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <DefineConstants>DISABLE_XAML_GENERATED_MAIN;$(DefineConstants)</DefineConstants>
 
     <RootNamespace>MSIExtract</RootNamespace>
     <AssemblyName>MSIExtract</AssemblyName>
@@ -36,6 +37,7 @@
     <ProjectReference Include="..\MSIExtract.Core\MSIExtract.Core.csproj" />
     <ProjectReference Include="..\ShellCommandLib\ShellCommandLib.csproj" />
     <ProjectReference Include="..\Shmuelie.WinRTServer\Shmuelie.WinRTServer.csproj" />
+    <ProjectReference Include="..\ShellCommandLib\ShellCommandLib.csproj" />
 
     <ProjectReference Include="..\MSIExtract.WinUI.FileIconHelper\MSIExtract.WinUI.FileIconHelper.csproj" />
   </ItemGroup>

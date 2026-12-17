@@ -21,6 +21,13 @@ public sealed partial class MainWindow : Window
         this.AppWindow.SetIcon("Assets/AppIcon.ico");
 
         // Navigate the root frame to the main page on startup.
-        this.RootFrame.Navigate(typeof(MainPage));
+        if (Program.InitialFile != null)
+        {
+            this.RootFrame.Navigate(typeof(MainPage), Program.InitialFile);
+        }
+        else
+        {
+            this.RootFrame.Navigate(typeof(MainPage));
+        }
     }
 }

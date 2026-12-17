@@ -29,6 +29,20 @@ public sealed partial class MainPage : Page
         this.FillOpenRecentMenu(model);
     }
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="MainPage"/> class
+    /// and opens the specified MSI or MSM file.
+    /// </summary>
+    /// <param name="msiPath">
+    /// A path to an MSI or MSM file.
+    /// </param>
+    public MainPage(string msiPath)
+        : this()
+    {
+        AppModel model = (AppModel)this.DataContext;
+        model.MsiPath = msiPath;
+    }
+
     private void Model_PropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
     {
         ArgumentNullException.ThrowIfNull(sender);
