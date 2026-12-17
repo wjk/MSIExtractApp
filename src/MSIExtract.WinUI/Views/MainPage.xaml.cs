@@ -5,6 +5,7 @@ using System.Diagnostics;
 
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using Microsoft.UI.Xaml.Navigation;
 
 using MRULib.MRU.Interfaces;
 
@@ -29,18 +30,16 @@ public sealed partial class MainPage : Page
         this.FillOpenRecentMenu(model);
     }
 
-    /// <summary>
-    /// Initializes a new instance of the <see cref="MainPage"/> class
-    /// and opens the specified MSI or MSM file.
-    /// </summary>
-    /// <param name="msiPath">
-    /// A path to an MSI or MSM file.
-    /// </param>
-    public MainPage(string msiPath)
-        : this()
+    /// <inheritdoc/>
+    protected override void OnNavigatedTo(NavigationEventArgs e)
     {
-        AppModel model = (AppModel)this.DataContext;
-        model.MsiPath = msiPath;
+        if (e.Parameter is string path)
+        {
+            AppModel model = (AppModel)this.DataContext;
+            model.MsiPath = path;
+        }
+
+        base.OnNavigatedTo(e);
     }
 
     private void Model_PropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
