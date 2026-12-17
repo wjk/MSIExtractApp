@@ -1,0 +1,17 @@
+﻿{
+  "DefaultRunningTitle": "Please wait...",
+  "DefaultCompletedTitle": "The operation is complete.",
+  "DefaultCancelledTitle": "The operation has been cancelled.",
+  "DefaultFailedTitle": "An error has occurred.",
+  "CancellingMessage": "Cancelling...",
+
+  // {0}: the name of the type of the exception that has been thrown
+  // {1}: the exception's message
+  // {2}: the exception's HRESULT, if the exception is a COMException.
+  "ErrorDescription": "{0}: {1}",
+  "ComErrorDescription": "{0}: {1} (HRESULT 0x{2})",
+
+  "OKButtonText": "OK",
+  "CloseButtonText": "Close",
+  "CancelButtonText": "Cancel"
+}
