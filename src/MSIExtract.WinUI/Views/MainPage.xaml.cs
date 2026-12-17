@@ -6,6 +6,7 @@ using System.Diagnostics;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
+using Microsoft.Windows.ApplicationModel.Resources;
 
 using MRULib.MRU.Interfaces;
 
@@ -16,6 +17,12 @@ namespace MSIExtract.Views;
 /// </summary>
 public sealed partial class MainPage : Page
 {
+    private static readonly Lazy<string> ClearMenuItemText = new(() =>
+    {
+        ResourceManager manager = new ResourceManager();
+        return manager.MainResourceMap.GetSubtree("UIStrings").GetValue("ClearRecentItemsMenuItemText").ValueAsString;
+    });
+
     /// <summary>
     /// Initializes a new instance of the <see cref="MainPage"/> class.
     /// </summary>
@@ -75,7 +82,7 @@ public sealed partial class MainPage : Page
             this.OpenRecentMenu.Items.Add(new MenuFlyoutSeparator());
 
             MenuFlyoutItem clearItem = new MenuFlyoutItem();
-            clearItem.Text = "Clear Menu";
+            clearItem.Text = ClearMenuItemText.Value;
             clearItem.AccessKey = "C";
             clearItem.Click += this.ClearRecentFilesMenuItem_Click;
             this.OpenRecentMenu.Items.Add(clearItem);

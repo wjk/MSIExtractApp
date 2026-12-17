@@ -1,4 +1,5 @@
 ﻿{
+  "ClearRecentItemsMenuItemText": "Clear Menu",
   "FilePickerChooseButtonText": "Choose...",
   "FilePickerBlankPathText": "<None>"
 }
