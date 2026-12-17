@@ -1,7 +1,6 @@
 ﻿// Copyright (c) William Kent. All rights reserved.
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 
-using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Runtime.InteropServices.Marshalling;
 using MSIExtract.ShellExtension;
@@ -69,7 +68,10 @@ internal class Program
             RunServerAsync().GetAwaiter().GetResult();
         }
 
-        MessageBox(nint.Zero, $"Pausing to give time to attach to process {Process.GetCurrentProcess().Id}", "MSI Viewer", 0);
+        /*
+        int pid = System.Diagnostics.Process.GetCurrentProcess().Id;
+        MessageBox(nint.Zero, $"Pausing to give time to attach to process {pid}.", "MSI Viewer", 0);
+        */
 
         Thread thread = new Thread(ThreadEntry);
         thread.SetApartmentState(ApartmentState.MTA);
