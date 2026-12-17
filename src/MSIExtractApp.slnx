@@ -22,7 +22,6 @@
     <File Path="../Directory.Build.props" />
     <File Path="../Directory.Build.targets" />
     <File Path="../nuget.config" />
-    <File Path="../RepoRoot.props" />
   </Folder>
   <Project Path="AcrylicWindow/AcrylicWindow.csproj">
     <Platform Solution="*|ARM64" Project="ARM64" />
