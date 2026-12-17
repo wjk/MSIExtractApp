@@ -40,6 +40,18 @@
                              Header="File:" HorizontalAlignment="Stretch" Grid.Row="1" Margin="8 4"
                              OpenDialogFilter="MSI Files (*.msi, *.msm)|.msi;.msm" OpenDialogIdentifier="OpenMSIFileDialog" />
 
-        <Grid Grid.Row="2" />
+        <TabView Grid.Row="2" Margin="8 0 8 8" CanDragTabs="False" CanReorderTabs="False"
+                 CanTearOutTabs="False" IsAddTabButtonVisible="False" HorizontalAlignment="Stretch"
+                 VerticalAlignment="Stretch">
+            <TabViewItem Header="Files" IsClosable="False" Background="{StaticResource SolidBackgroundFillColorBase}"
+                         ToolTipService.ToolTip="View and extract the installed files.">
+                <views:ExtractFilesPage DataContext="{x:Bind DataContext}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+            </TabViewItem>
+
+            <TabViewItem Header="Tables" IsClosable="False" Background="{StaticResource SolidBackgroundFillColorBase}"
+                         ToolTipService.ToolTip="View the contents of the installer's MSI tables.">
+                <views:TablesPage DataContext="{x:Bind DataContext}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+            </TabViewItem>
+        </TabView>
     </Grid>
 </Page>
