@@ -122,7 +122,11 @@ public sealed partial class FilePicker : Control
         {
             if (!string.IsNullOrEmpty(this.FilePath))
             {
-                this.icon.Source = FileIconHelper.GetIconForFile(this.FilePath, (int)Math.Round(this.icon.Width), this.icon.XamlRoot);
+                int width = (int)Math.Round(this.icon.Width);
+                int height = (int)Math.Round(this.icon.Height);
+                int size = Math.Min(width, height);
+
+                this.icon.Source = FileIconHelper.GetIconForFile(this.FilePath, size, this.icon.XamlRoot);
                 this.icon.Visibility = Visibility.Visible;
             }
             else
