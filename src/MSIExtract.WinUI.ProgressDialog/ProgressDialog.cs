@@ -4,7 +4,7 @@
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 
-namespace MSIExtract;
+namespace MSIExtract.ProgressDialogs;
 
 /// <summary>
 /// Displays a <see cref="ContentDialog"/> during a long-running operation,

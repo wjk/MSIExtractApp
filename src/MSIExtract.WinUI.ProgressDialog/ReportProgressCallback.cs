@@ -1,7 +1,7 @@
 ﻿// Copyright (c) William Kent. All rights reserved.
 // Licensed under the MIT License. See LICENSE file in the project root for full license information.
 
-namespace MSIExtract;
+namespace MSIExtract.ProgressDialogs;
 
 /// <summary>
 /// Represents a callback that can be used to display progress in a <see cref="ProgressDialog"/>'s UI.

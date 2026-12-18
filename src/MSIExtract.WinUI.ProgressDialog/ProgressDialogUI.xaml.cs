@@ -6,7 +6,7 @@ using System.Runtime.InteropServices;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.Windows.ApplicationModel.Resources;
 
-namespace MSIExtract;
+namespace MSIExtract.ProgressDialogs;
 
 /// <summary>
 /// Provides the user interface for a <see cref="ProgressDialog"/>.
