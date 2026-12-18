@@ -44,10 +44,28 @@
                  CanTearOutTabs="False" IsAddTabButtonVisible="False" HorizontalAlignment="Stretch"
                  VerticalAlignment="Stretch" BorderThickness="2 1 2 2"
                  BorderBrush="{ThemeResource TabViewBorderBrush}">
+            <TabView.Resources>
+                <ResourceDictionary>
+                    <ResourceDictionary.ThemeDictionaries>
+                        <ResourceDictionary x:Key="Light">
+                            <StaticResource x:Key="ItemBackground" ResourceKey="SolidBackgroundFillColorBase" />
+                        </ResourceDictionary>
+
+                        <ResourceDictionary x:Key="Dark">
+                            <StaticResource x:Key="ItemBackground" ResourceKey="SolidBackgroundFillColorBase" />
+                        </ResourceDictionary>
+
+                        <ResourceDictionary x:Key="HighContrast">
+                            <StaticResource x:Key="ItemBackground" ResourceKey="SystemColorWindowBrush" />
+                        </ResourceDictionary>
+                    </ResourceDictionary.ThemeDictionaries>
+                </ResourceDictionary>
+            </TabView.Resources>
+
             <TabViewItem Header="Files" IsClosable="False"
                          ToolTipService.ToolTip="View and extract the installed files.">
                 <TabViewItem.Content>
-                    <Border Background="{ThemeResource SolidBackgroundFillColorBase}">
+                    <Border Background="{ThemeResource ItemBackground}">
                         <views:ExtractFilesPage DataContext="{x:Bind DataContext}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
                     </Border>
                 </TabViewItem.Content>
@@ -56,7 +74,7 @@
             <TabViewItem Header="Tables" IsClosable="False"
                          ToolTipService.ToolTip="View the contents of the installer's MSI tables.">
                 <TabViewItem.Content>
-                    <Border Background="{ThemeResource SolidBackgroundFillColorBase}">
+                    <Border Background="{ThemeResource ItemBackground}">
                         <views:TablesPage DataContext="{x:Bind DataContext}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
                     </Border>
                 </TabViewItem.Content>
