@@ -5,7 +5,7 @@
                xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="d"
                xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
                Title="Please wait..." Opened="ContentDialog_Opened"
-               CloseButtonText="Cancel" DefaultButton="Close" CloseButtonClick="ContentDialog_CloseButtonClick">
+               CloseButtonText="Cancel" DefaultButton="None" CloseButtonClick="ContentDialog_CloseButtonClick">
     <Grid Padding="8">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />

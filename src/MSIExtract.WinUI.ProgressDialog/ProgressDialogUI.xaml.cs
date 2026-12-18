@@ -68,6 +68,7 @@ internal sealed partial class ProgressDialogUI : ContentDialog
             case State.Running:
                 this.Title = this.RunningTitle ?? map.GetValue("DefaultRunningTitle").ValueAsString;
                 this.CloseButtonText = map.GetValue("CancelButtonText").ValueAsString;
+                this.DefaultButton = ContentDialogButton.None;
                 break;
 
             case State.Completed:
@@ -75,6 +76,7 @@ internal sealed partial class ProgressDialogUI : ContentDialog
                 this.statusText.Text = string.Empty;
                 this.Title = this.CompletedTitle ?? map.GetValue("DefaultCompletedTitle").ValueAsString;
                 this.Title = map.GetValue("OKButtonText").ValueAsString;
+                this.DefaultButton = ContentDialogButton.Close;
                 break;
 
             case State.Cancelled:
@@ -82,12 +84,14 @@ internal sealed partial class ProgressDialogUI : ContentDialog
                 this.statusText.Text = string.Empty;
                 this.Title = this.CompletedTitle ?? map.GetValue("DefaultCancelledTitle").ValueAsString;
                 this.CloseButtonText = map.GetValue("OKButtonText").ValueAsString;
+                this.DefaultButton = ContentDialogButton.Close;
                 break;
 
             case State.Failed:
                 this.progressBar.Visibility = Microsoft.UI.Xaml.Visibility.Collapsed;
                 this.Title = this.FailedTitle ?? map.GetValue("DefaultFailedTitle").ValueAsString;
                 this.CloseButtonText = map.GetValue("CloseButtonText").ValueAsString;
+                this.DefaultButton = ContentDialogButton.Close;
                 break;
         }
 
