@@ -9,7 +9,7 @@ using Shmuelie.WinRTServer;
 namespace MSIExtract;
 
 /// <summary>
-/// The main entry point of the program.
+/// The main entry point of the application.
 /// </summary>
 internal class Program
 {
