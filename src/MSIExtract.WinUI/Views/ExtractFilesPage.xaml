@@ -72,5 +72,10 @@
                 </tv:TableViewTemplateColumn>
             </tv:TableView.Columns>
         </tv:TableView>
+
+        <Button Grid.Row="1" Grid.Column="0" Content="Select All" AccessKey="A"
+                Click="SelectAllButton_Click" Margin="0 8 8 0" />
+        <Button Grid.Row="1" Grid.Column="1" Content="Select None" AccessKey="N"
+                Click="DeselectAllButton_Click" Margin="0 8 8 0" />
     </Grid>
 </UserControl>
