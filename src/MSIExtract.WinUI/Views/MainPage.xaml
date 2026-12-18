@@ -42,15 +42,24 @@
 
         <TabView Grid.Row="2" Margin="8 0 8 8" CanDragTabs="False" CanReorderTabs="False"
                  CanTearOutTabs="False" IsAddTabButtonVisible="False" HorizontalAlignment="Stretch"
-                 VerticalAlignment="Stretch">
-            <TabViewItem Header="Files" IsClosable="False" Background="{StaticResource SolidBackgroundFillColorBase}"
+                 VerticalAlignment="Stretch" BorderThickness="2 1 2 2"
+                 BorderBrush="{StaticResource TabViewBorderBrush}">
+            <TabViewItem Header="Files" IsClosable="False"
                          ToolTipService.ToolTip="View and extract the installed files.">
-                <views:ExtractFilesPage DataContext="{x:Bind DataContext}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+                <TabViewItem.Content>
+                    <Border Background="{StaticResource SolidBackgroundFillColorBase}">
+                        <views:ExtractFilesPage DataContext="{x:Bind DataContext}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+                    </Border>
+                </TabViewItem.Content>
             </TabViewItem>
 
-            <TabViewItem Header="Tables" IsClosable="False" Background="{StaticResource SolidBackgroundFillColorBase}"
+            <TabViewItem Header="Tables" IsClosable="False"
                          ToolTipService.ToolTip="View the contents of the installer's MSI tables.">
-                <views:TablesPage DataContext="{x:Bind DataContext}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+                <TabViewItem.Content>
+                    <Border Background="{StaticResource SolidBackgroundFillColorBase}">
+                        <views:TablesPage DataContext="{x:Bind DataContext}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+                    </Border>
+                </TabViewItem.Content>
             </TabViewItem>
         </TabView>
     </Grid>
