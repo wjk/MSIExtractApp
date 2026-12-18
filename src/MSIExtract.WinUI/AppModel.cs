@@ -18,9 +18,7 @@ namespace MSIExtract
     public sealed class AppModel : INotifyPropertyChanged
     {
         private MsiFile[] fileList = Array.Empty<MsiFile>();
-        private readonly List<MsiFile> filteredFileList = new();
         private string? msiPath;
-        private string? filterText;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="AppModel"/> class.
@@ -79,7 +77,6 @@ namespace MSIExtract
                     }
 
                     this.fileList = container.Files;
-                    this.RefilterFileList();
                     this.Tables = new ObservableCollection<TableWithData>(container.Tables);
 
                     this.MRUModel.UpdateEntry(this.msiPath);
@@ -108,32 +105,6 @@ namespace MSIExtract
         /// Gets a collection of the files installed by the MSI.
         /// </summary>
         public MsiFile[] Files { get => this.fileList; }
-
-        /// <summary>
-        /// Gets a collection of the files installed by the MSI, filtered by the
-        /// value of the <see cref="FilterText"/> property.
-        /// </summary>
-        public MsiFile[] FilteredFiles => this.filteredFileList.ToArray();
-
-        /// <summary>
-        /// Gets or Sets the text that will be used to filter the filelist.
-        /// </summary>
-        public string FilterText
-        {
-            get
-            {
-                return this.filterText ?? string.Empty;
-            }
-
-            set
-            {
-                this.filterText = value;
-                this.OnPropertyChanged(nameof(this.FilterText));
-
-                this.RefilterFileList();
-                this.OnPropertyChanged(nameof(this.FilteredFiles));
-            }
-        }
 
         /// <summary>
         /// Gets a collection of the table names from the MSI.
@@ -185,28 +156,6 @@ namespace MSIExtract
         private void OnPropertyChanged(string propertyName)
         {
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-        }
-
-        private void RefilterFileList()
-        {
-            this.filteredFileList.Clear();
-
-            if (string.IsNullOrWhiteSpace(this.FilterText))
-            {
-                this.filteredFileList.AddRange(this.fileList);
-                return;
-            }
-
-            foreach (MsiFile file in this.fileList)
-            {
-                bool filenameMatch = file.LongFileName.Contains(this.FilterText, StringComparison.OrdinalIgnoreCase);
-                bool directoryMatch = file.Directory.FullPath.Contains(this.FilterText, StringComparison.OrdinalIgnoreCase);
-
-                if (filenameMatch || directoryMatch)
-                {
-                    this.filteredFileList.Append(file);
-                }
-            }
         }
     }
 }
