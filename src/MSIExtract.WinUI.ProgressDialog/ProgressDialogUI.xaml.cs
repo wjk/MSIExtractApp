@@ -21,6 +21,7 @@ internal sealed partial class ProgressDialogUI : ContentDialog
         Failed,
     }
 
+    private bool cancellationRequested = false;
     private State currentState = State.Running;
     private CancellationTokenSource? tokenSource;
     private BackgroundTaskCallback taskCallback;
@@ -70,16 +71,21 @@ internal sealed partial class ProgressDialogUI : ContentDialog
                 break;
 
             case State.Completed:
+                this.progressBar.Value = this.progressBar.Maximum;
+                this.statusText.Text = string.Empty;
                 this.Title = this.CompletedTitle ?? map.GetValue("DefaultCompletedTitle").ValueAsString;
                 this.Title = map.GetValue("OKButtonText").ValueAsString;
                 break;
 
             case State.Cancelled:
+                this.progressBar.Visibility = Microsoft.UI.Xaml.Visibility.Collapsed;
+                this.statusText.Text = string.Empty;
                 this.Title = this.CompletedTitle ?? map.GetValue("DefaultCancelledTitle").ValueAsString;
                 this.CloseButtonText = map.GetValue("OKButtonText").ValueAsString;
                 break;
 
             case State.Failed:
+                this.progressBar.Visibility = Microsoft.UI.Xaml.Visibility.Collapsed;
                 this.Title = this.FailedTitle ?? map.GetValue("DefaultFailedTitle").ValueAsString;
                 this.CloseButtonText = map.GetValue("CloseButtonText").ValueAsString;
                 break;
@@ -101,6 +107,7 @@ internal sealed partial class ProgressDialogUI : ContentDialog
                 this.statusText.Text = string.Empty;
                 this.Title = map.GetValue("CancellingMessage").ValueAsString;
 
+                this.cancellationRequested = true;
                 this.tokenSource.Cancel();
                 args.Cancel = true;
             }
@@ -127,17 +134,13 @@ internal sealed partial class ProgressDialogUI : ContentDialog
 
                 this.DispatcherQueue.TryEnqueue(() =>
                 {
-                    this.progressBar.Value = this.progressBar.Maximum;
-                    this.statusText.Text = string.Empty;
-                    this.SetState(State.Completed);
+                    this.SetState(this.cancellationRequested ? State.Cancelled : State.Completed);
                 });
             }
             catch (OperationCanceledException)
             {
                 this.DispatcherQueue.TryEnqueue(() =>
                 {
-                    this.progressBar.Visibility = Microsoft.UI.Xaml.Visibility.Collapsed;
-                    this.statusText.Text = string.Empty;
                     this.SetState(State.Cancelled);
                 });
             }
@@ -161,7 +164,6 @@ internal sealed partial class ProgressDialogUI : ContentDialog
                     }
 
                     this.statusText.Text = message;
-                    this.progressBar.Visibility = Microsoft.UI.Xaml.Visibility.Collapsed;
                     this.SetState(State.Failed);
                 });
             }
