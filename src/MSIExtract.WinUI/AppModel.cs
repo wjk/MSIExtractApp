@@ -17,7 +17,7 @@ namespace MSIExtract
     /// </summary>
     public sealed class AppModel : INotifyPropertyChanged
     {
-        private MsiFile[] fileList = Array.Empty<MsiFile>();
+        private ObservableCollection<MsiFile> fileList = new();
         private string? msiPath;
 
         /// <summary>
@@ -76,7 +76,7 @@ namespace MSIExtract
                         return;
                     }
 
-                    this.fileList = container.Files;
+                    this.fileList = new ObservableCollection<MsiFile>(container.Files);
                     this.Tables = new ObservableCollection<TableWithData>(container.Tables);
 
                     this.MRUModel.UpdateEntry(this.msiPath);
@@ -84,7 +84,7 @@ namespace MSIExtract
                 }
                 else
                 {
-                    this.fileList = Array.Empty<MsiFile>();
+                    this.fileList.Clear();
                     this.Tables = new ObservableCollection<TableWithData>();
                 }
 
@@ -104,7 +104,7 @@ namespace MSIExtract
         /// <summary>
         /// Gets a collection of the files installed by the MSI.
         /// </summary>
-        public MsiFile[] Files { get => this.fileList; }
+        public ObservableCollection<MsiFile> Files { get => this.fileList; }
 
         /// <summary>
         /// Gets a collection of the table names from the MSI.
