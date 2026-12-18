@@ -5,12 +5,54 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="d"
              xmlns:local="using:MSIExtract"
              xmlns:views="using:MSIExtract.Views"
+             xmlns:msi="using:MSIExtract.Msi"
+             xmlns:tv="using:WinUI.TableView"
              d:DataContext="{StaticResource DesignTimeAppModel}">
     <UserControl.Resources>
         <local:AppModel x:Key="DesignTimeAppModel" />
     </UserControl.Resources>
 
-    <Grid>
+    <Grid Margin="8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
 
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <tv:TableView x:Name="tableView" CanSortColumns="False" CanReorderColumns="False" CanResizeColumns="False"
+                      AutoGenerateColumns="False" HeadersVisibility="None" Grid.Row="0" Grid.ColumnSpan="4"
+                      ItemsSource="{x:Bind ((local:AppModel)DataContext).Files, Mode=OneWay}"
+                      SelectionMode="Extended">
+            <tv:TableView.Columns>
+                <tv:TableViewTemplateColumn Header="File" Width="*">
+                    <tv:TableViewTemplateColumn.CellTemplate>
+                        <DataTemplate x:DataType="msi:MsiFile">
+                            <Grid Margin="4">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <StackPanel Grid.Row="0" Margin="0 0 8 0" Orientation="Horizontal">
+                                    <TextBlock Text="File:" Margin="0 0 4 0" />
+                                    <TextBlock Text="{x:Bind Path=LongFileName}" FontWeight="Bold" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="1" Orientation="Horizontal">
+                                    <TextBlock Text="Directory:" Margin="0 0 4 0" />
+                                    <TextBlock Text="{x:Bind Path=Directory.FullPath}" />
+                                </StackPanel>
+                            </Grid>
+                        </DataTemplate>
+                    </tv:TableViewTemplateColumn.CellTemplate>
+                </tv:TableViewTemplateColumn>
+            </tv:TableView.Columns>
+        </tv:TableView>
     </Grid>
 </UserControl>
