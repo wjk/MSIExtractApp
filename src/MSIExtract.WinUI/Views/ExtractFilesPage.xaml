@@ -28,20 +28,20 @@
         <tv:TableView x:Name="tableView" CanSortColumns="False" CanReorderColumns="False" CanResizeColumns="False"
                       AutoGenerateColumns="False" HeadersVisibility="None" Grid.Row="0" Grid.ColumnSpan="4"
                       ItemsSource="{x:Bind ((local:AppModel)DataContext).Files, Mode=OneWay}"
-                      SelectionMode="Extended">
+                      SelectionMode="Extended" SelectionUnit="Row">
             <tv:TableView.Resources>
                 <ResourceDictionary>
                     <ResourceDictionary.ThemeDictionaries>
                         <ResourceDictionary x:Key="Light">
-                            <StaticResource x:Key="TableViewCellBackgroundSelected" ResourceKey="SystemAccentColorLight3" />
+                            <StaticResource x:Key="TableViewRowBackgroundSelected" ResourceKey="SystemAccentColorLight3" />
                         </ResourceDictionary>
 
                         <ResourceDictionary x:Key="Dark">
-                            <StaticResource x:Key="TableViewCellBackgroundSelected" ResourceKey="SystemAccentColorDark3" />
+                            <StaticResource x:Key="TableViewRowBackgroundSelected" ResourceKey="SystemAccentColorDark3" />
                         </ResourceDictionary>
 
                         <ResourceDictionary x:Key="HighContrast">
-                            <StaticResource x:Key="TableViewCellBackgroundSelected" ResourceKey="SystemAccentColorLight3" />
+                            <StaticResource x:Key="TableViewRowBackgroundSelected" ResourceKey="SystemAccentColorLight3" />
                         </ResourceDictionary>
                     </ResourceDictionary.ThemeDictionaries>
                 </ResourceDictionary>
