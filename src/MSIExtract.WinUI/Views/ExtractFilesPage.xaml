@@ -29,11 +29,29 @@
                       AutoGenerateColumns="False" HeadersVisibility="None" Grid.Row="0" Grid.ColumnSpan="4"
                       ItemsSource="{x:Bind ((local:AppModel)DataContext).Files, Mode=OneWay}"
                       SelectionMode="Extended">
+            <tv:TableView.Resources>
+                <ResourceDictionary>
+                    <ResourceDictionary.ThemeDictionaries>
+                        <ResourceDictionary x:Key="Light">
+                            <StaticResource x:Key="TableViewCellBackgroundSelected" ResourceKey="SystemAccentColorLight3" />
+                        </ResourceDictionary>
+
+                        <ResourceDictionary x:Key="Dark">
+                            <StaticResource x:Key="TableViewCellBackgroundSelected" ResourceKey="SystemAccentColorDark3" />
+                        </ResourceDictionary>
+
+                        <ResourceDictionary x:Key="HighContrast">
+                            <StaticResource x:Key="TableViewCellBackgroundSelected" ResourceKey="SystemAccentColorLight3" />
+                        </ResourceDictionary>
+                    </ResourceDictionary.ThemeDictionaries>
+                </ResourceDictionary>
+            </tv:TableView.Resources>
+
             <tv:TableView.Columns>
                 <tv:TableViewTemplateColumn Header="File" Width="*">
                     <tv:TableViewTemplateColumn.CellTemplate>
                         <DataTemplate x:DataType="msi:MsiFile">
-                            <Grid Margin="4">
+                            <Grid Margin="8 4 4 4">
                                 <Grid.RowDefinitions>
                                     <RowDefinition Height="Auto" />
                                     <RowDefinition Height="Auto" />
