@@ -45,20 +45,32 @@ public sealed class FileIconHelper
             HDC hDC = NativeMethods.CreateCompatibleDC();
             NativeMethods.SelectObject(hDC, bitmapHandle);
 
-            BITMAP header;
+            BITMAP bitmapHeader;
 
             using (DeleteObjectHBITMAPSafeHandle.LeaseScope lease = bitmapHandle.Lease())
             {
-                NativeMethods.GetObject(lease.Value, Marshal.SizeOf<BITMAP>(), &header);
+                NativeMethods.GetObject(lease.Value, Marshal.SizeOf<BITMAP>(), &bitmapHeader);
             }
 
-            int bufferSize = header.bmWidth * header.bmHeight * (header.bmBitsPixel / 8);
+            int bufferSize = bitmapHeader.bmWidth * bitmapHeader.bmHeight * (bitmapHeader.bmBitsPixel / 8);
             byte[] buffer = new byte[bufferSize];
 
             fixed (byte* bufferPtr = buffer)
             {
-                BITMAPINFO info; // Unused, but it must be present or we'll crash.
-                NativeMethods.GetDIBits(hDC, bitmapHandle, 0, Convert.ToUInt32(header.bmHeight), bufferPtr, &info, DIB_USAGE.DIB_RGB_COLORS);
+                const int BI_BITFIELDS = 3;
+                BITMAPV5HEADER infoHeader = default;
+                infoHeader.bV5Size = (uint)sizeof(BITMAPV5HEADER);
+                infoHeader.bV5Width = bitmapHeader.bmWidth;
+                infoHeader.bV5Height = -bitmapHeader.bmHeight;
+                infoHeader.bV5Planes = 1;
+                infoHeader.bV5BitCount = 32;
+                infoHeader.bV5Compression = (BI_COMPRESSION)BI_BITFIELDS;
+                infoHeader.bV5AlphaMask = 0xFF000000;
+                infoHeader.bV5RedMask = 0x00FF0000;
+                infoHeader.bV5GreenMask = 0x0000FF00;
+                infoHeader.bV5BlueMask = 0x000000FF;
+
+                NativeMethods.GetDIBits(hDC, bitmapHandle, 0, Convert.ToUInt32(bitmapHeader.bmHeight), bufferPtr, (BITMAPINFO*)&infoHeader, DIB_USAGE.DIB_RGB_COLORS);
             }
 
             WriteableBitmap bitmap = new WriteableBitmap(size, size);

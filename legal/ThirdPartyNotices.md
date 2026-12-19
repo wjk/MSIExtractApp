@@ -141,3 +141,5 @@ The source code for the WiX 4 components of this project are available
 in the project's repository at <https://github.com/wjk/MSIExtractApp>.
 
 The search result highlighting code is based on [this answer from StackOverflow](https://stackoverflow.com/a/60474831/4928207).
+
+The code to convert an `HBITMAP` to a WinUI bitmap is based on [this WinUI community discussion](https://github.com/microsoft/microsoft-ui-xaml/discussions/7921#discussioncomment-4136020).
