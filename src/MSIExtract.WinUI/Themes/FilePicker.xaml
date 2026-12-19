@@ -23,7 +23,7 @@
                         </Grid.ColumnDefinitions>
 
                         <TextBlock Grid.Column="0" Margin="0 4 8 0" VerticalAlignment="Top" Text="{TemplateBinding Header}" />
-                        <Image Name="PART_Icon" Grid.Column="1" Margin="0 7 4 0" Width="16" Height="16" VerticalAlignment="Top" />
+                        <Image Name="PART_Icon" Grid.Column="1" Margin="0 4 4 0" Width="24" Height="24" VerticalAlignment="Top" />
 
                         <TextBlock Name="PART_PathText" Grid.Column="2" HorizontalAlignment="Stretch"
                                    VerticalAlignment="Top" HorizontalTextAlignment="Start" TextWrapping="WrapWholeWords"
