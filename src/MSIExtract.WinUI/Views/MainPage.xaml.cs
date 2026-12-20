@@ -8,8 +8,6 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
 using Microsoft.Windows.ApplicationModel.Resources;
 
-using MRULib.MRU.Interfaces;
-
 namespace MSIExtract.Views;
 
 /// <summary>
@@ -66,16 +64,16 @@ public sealed partial class MainPage : Page
 
         if (model.MRUModel.Entries.Any())
         {
-            var entries = model.MRUModel.Entries.Values.ToList();
+            var entries = model.MRUModel.Entries.ToList();
             entries.Sort((lhs, rhs) => lhs.LastUpdate.CompareTo(rhs.LastUpdate));
             entries.Reverse();
 
             int index = 1;
-            foreach (IMRUEntryViewModel? entry in entries)
+            foreach (MRUList.Entry entry in entries)
             {
                 MenuFlyoutItem item = new MenuFlyoutItem();
-                item.Text = Path.GetFileName(entry.File.Path);
-                item.CommandParameter = entry.File.Path;
+                item.Text = Path.GetFileName(entry.FilePath);
+                item.CommandParameter = entry.FilePath;
                 item.Click += this.OpenRecentMenuFlyoutItem_Click;
 
                 if (index < 10)

@@ -4,11 +4,7 @@
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 
-using MRULib;
-using MRULib.MRU.Interfaces;
-using MRULib.MRU.Models.Persist;
 using MSIExtract.Msi;
-using MSIExtract.Views;
 
 namespace MSIExtract
 {
@@ -31,15 +27,8 @@ namespace MSIExtract
                 Directory.CreateDirectory(dirPath);
             }
 
-            string persistPath = Path.Combine(dirPath, "mru.dat");
-            try
-            {
-                this.MRUModel = MRUEntrySerializer.Load(persistPath);
-            }
-            catch (FileNotFoundException)
-            {
-                this.MRUModel = MRU_Service.Create_List();
-            }
+            string persistPath = Path.Combine(dirPath, "MruCache.txt");
+            this.MRUModel = MRUList.ReadFromCache(persistPath) ?? new MRUList();
         }
 
         /// <summary>
@@ -79,7 +68,7 @@ namespace MSIExtract
                     this.fileList = new ObservableCollection<MsiFile>(container.Files);
                     this.Tables = new ObservableCollection<TableWithData>(container.Tables);
 
-                    this.MRUModel.UpdateEntry(this.msiPath);
+                    this.MRUModel.AddFile(this.msiPath);
                     this.SaveMRU();
                 }
                 else
@@ -114,7 +103,7 @@ namespace MSIExtract
         /// <summary>
         /// Gets an <see cref="IMRUListViewModel"/> object that contains the list of recently opened MSI files.
         /// </summary>
-        public IMRUListViewModel MRUModel { get; }
+        public MRUList MRUModel { get; }
 
         /// <summary>
         /// Removes all entries from the <see cref="MRUModel"/>.
@@ -133,9 +122,9 @@ namespace MSIExtract
         /// <param name="entry">
         /// The <see cref="IMRUEntryViewModel"/> to remove.
         /// </param>
-        public void RemoveMRUItem(IMRUEntryViewModel entry)
+        public void RemoveMRUItem(string path)
         {
-            this.MRUModel.RemoveEntry(entry);
+            this.MRUModel.RemoveFile(path);
             this.SaveMRU();
 
             this.OnPropertyChanged(nameof(this.MRUModel));
@@ -149,8 +138,16 @@ namespace MSIExtract
                 Directory.CreateDirectory(dirPath);
             }
 
-            string persistPath = Path.Combine(dirPath, "mru.dat");
-            MRUEntrySerializer.Save(persistPath, this.MRUModel);
+            string persistPath = Path.Combine(dirPath, "MruCache.txt");
+
+            try
+            {
+                this.MRUModel.WriteToCache(persistPath);
+            }
+            catch
+            {
+                // Inability to write the MRU list is not a fatal error.
+            }
         }
 
         private void OnPropertyChanged(string propertyName)
