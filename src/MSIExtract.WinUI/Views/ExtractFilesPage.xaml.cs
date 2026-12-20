@@ -25,12 +25,12 @@ public sealed partial class ExtractFilesPage : UserControl
         this.InitializeComponent();
     }
 
-    private void SelectAllButton_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
+    private void SelectAllButton_Click(object sender, RoutedEventArgs e)
     {
         this.tableView.SelectAll();
     }
 
-    private void DeselectAllButton_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
+    private void DeselectAllButton_Click(object sender, RoutedEventArgs e)
     {
         this.tableView.SelectedItems.Clear();
     }
