@@ -117,10 +117,10 @@ namespace MSIExtract
         }
 
         /// <summary>
-        /// Removes an <see cref="IMRUEntryViewModel"/> from the <see cref="MRUModel"/>.
+        /// Removes a path from the <see cref="MRUModel"/>.
         /// </summary>
-        /// <param name="entry">
-        /// The <see cref="IMRUEntryViewModel"/> to remove.
+        /// <param name="path">
+        /// The path to remove.
         /// </param>
         public void RemoveMRUItem(string path)
         {
