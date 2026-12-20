@@ -26,9 +26,9 @@
         </Grid.ColumnDefinitions>
 
         <tv:TableView x:Name="tableView" CanSortColumns="False" CanReorderColumns="False" CanResizeColumns="False"
-                      AutoGenerateColumns="False" HeadersVisibility="None" Grid.Row="0" Grid.ColumnSpan="4"
+                      AutoGenerateColumns="False" HeadersVisibility="Columns" Grid.Row="0" Grid.ColumnSpan="4"
                       ItemsSource="{x:Bind ((local:AppModel)DataContext).Files, Mode=OneWay}"
-                      SelectionMode="Extended" SelectionUnit="Row">
+                      SelectionMode="Extended" SelectionUnit="Row" DataContextChanged="TableView_DataContextChanged">
             <tv:TableView.Resources>
                 <ResourceDictionary>
                     <ResourceDictionary.ThemeDictionaries>
@@ -48,7 +48,7 @@
             </tv:TableView.Resources>
 
             <tv:TableView.Columns>
-                <tv:TableViewTemplateColumn Header="File" Width="*">
+                <tv:TableViewTemplateColumn Header="File" Width="*" x:Name="fileColumn" CanFilter="True">
                     <tv:TableViewTemplateColumn.CellTemplate>
                         <DataTemplate x:DataType="msi:MsiFile">
                             <Grid Margin="16 4 4 4">
