@@ -1,5 +1,16 @@
 ﻿{
   "ClearRecentItemsMenuItemText": "Clear Menu",
   "FilePickerChooseButtonText": "Choose...",
-  "FilePickerBlankPathText": "<None>"
+  "FilePickerBlankPathText": "<None>",
+
+  "SelectExtractDestinationDialogTitle": "Select folder to extract to",
+  "ExtractDialogTitle_Singular": "Extracting one file...",
+  "ExtractDialogTitle_Plural": "Extracting {0} files...",
+  "ExtractDialogTitle_Completed": "Extraction is complete.",
+  "ExtractDialogTitle_Cancelled": "Extraction was cancelled.",
+  "ExtractDialogTitle_Failed": "An error occurred during extraction.",
+
+  "ExtractMessage_Preparing": "Initializing extraction",
+  "ExtractMessage_Decompressing": "Decompressing CAB file",
+  "ExtractMessage_Finishing": "Finishing up"
 }

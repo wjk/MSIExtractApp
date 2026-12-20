@@ -46,6 +46,7 @@
     <ProjectReference Include="..\ShellCommandLib\ShellCommandLib.csproj" />
 
     <ProjectReference Include="..\MSIExtract.WinUI.FileIconHelper\MSIExtract.WinUI.FileIconHelper.csproj" />
+    <ProjectReference Include="..\MSIExtract.WinUI.ProgressDialog\MSIExtract.WinUI.ProgressDialog.csproj" />
   </ItemGroup>
 
   <ItemGroup>

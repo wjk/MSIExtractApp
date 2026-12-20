@@ -7,7 +7,8 @@
              xmlns:views="using:MSIExtract.Views"
              xmlns:msi="using:MSIExtract.Msi"
              xmlns:tv="using:WinUI.TableView"
-             d:DataContext="{StaticResource DesignTimeAppModel}">
+             d:DataContext="{StaticResource DesignTimeAppModel}"
+             KeyDown="UserControl_KeyDown">
     <UserControl.Resources>
         <local:AppModel x:Key="DesignTimeAppModel" />
     </UserControl.Resources>
@@ -28,7 +29,7 @@
         <tv:TableView x:Name="tableView" CanSortColumns="False" CanReorderColumns="False" CanResizeColumns="False"
                       AutoGenerateColumns="False" HeadersVisibility="None" Grid.Row="0" Grid.ColumnSpan="4"
                       ItemsSource="{x:Bind ((local:AppModel)DataContext).FilteredFiles, Mode=OneWay}"
-                      SelectionMode="Extended" SelectionUnit="Row">
+                      SelectionMode="Extended" SelectionUnit="Row" SelectionChanged="TableView_SelectionChanged">
             <tv:TableView.Resources>
                 <ResourceDictionary>
                     <ResourceDictionary.ThemeDictionaries>
@@ -83,5 +84,9 @@
         <TextBlock x:Name="searchBoxLabel" Text="Enter search term here" Grid.Row="1" Grid.Column="2"
                    HorizontalAlignment="Left" Margin="18 14 18 5" Foreground="{StaticResource TextFillColorDisabled}"
                    IsHitTestVisible="False" />
+
+        <Button x:Name="extractButton" Grid.Row="1" Grid.Column="3" Content="Extract" AccessKey="E"
+                Style="{ThemeResource AccentButtonStyle}" IsEnabled="False" HorizontalAlignment="Right"
+                Click="ExtractButton_Click" Margin="0 8 4 0" />
     </Grid>
 </UserControl>
