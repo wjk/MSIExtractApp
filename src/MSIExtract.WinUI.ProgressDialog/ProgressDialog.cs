@@ -31,6 +31,9 @@ public sealed class ProgressDialog
     /// <param name="targetRoot">
     /// A <see cref="XamlRoot"/> indicating the window to which the <see cref="ContentDialog"/> will be attached.
     /// </param>
+    /// <returns>
+    /// An asynchronous <see cref="Task"/>.
+    /// </returns>
     public async Task Show(XamlRoot targetRoot)
     {
         ProgressDialogUI dialogUI = new ProgressDialogUI(this.taskCallback);
