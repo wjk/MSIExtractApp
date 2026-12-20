@@ -31,6 +31,7 @@ namespace MSIExtract.Msi
     /// <summary>
     /// Represents a file in the msi file table/view.
     /// </summary>
+    [DebuggerDisplay("{LongFileName}")]
     public class MsiFile
     {
         public string File { get; private set; }
