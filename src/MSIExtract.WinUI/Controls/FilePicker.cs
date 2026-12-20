@@ -97,6 +97,8 @@ public sealed partial class FilePicker : Control
     }
 
     /// <inheritdoc/>
+    [WinRT.DynamicWindowsRuntimeCast(typeof(Image))]
+    [WinRT.DynamicWindowsRuntimeCast(typeof(Button))]
     protected override void OnApplyTemplate()
     {
         base.OnApplyTemplate();

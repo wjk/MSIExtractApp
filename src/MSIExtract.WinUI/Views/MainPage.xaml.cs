@@ -108,6 +108,7 @@ public sealed partial class MainPage : Page
         model.ClearMRU();
     }
 
+    [WinRT.DynamicWindowsRuntimeCast(typeof(MenuFlyoutItem))]
     private void OpenRecentMenuFlyoutItem_Click(object sender, RoutedEventArgs e)
     {
         MenuFlyoutItem item = (MenuFlyoutItem)sender;

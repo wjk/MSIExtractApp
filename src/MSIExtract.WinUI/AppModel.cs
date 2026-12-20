@@ -15,7 +15,7 @@ namespace MSIExtract
     /// <summary>
     /// Provides the model backing the <see cref="Views.MainWindow"/>.
     /// </summary>
-    public sealed class AppModel : INotifyPropertyChanged
+    public sealed partial class AppModel : INotifyPropertyChanged
     {
         private ObservableCollection<MsiFile> fileList = new();
         private string? msiPath;
