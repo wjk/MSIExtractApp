@@ -14,7 +14,7 @@ namespace MSIExtract
     public sealed partial class AppModel : INotifyPropertyChanged
     {
         private ObservableCollection<MsiFile> fileList = new();
-        private readonly List<MsiFile> filteredFileList = new();
+        private ObservableCollection<MsiFile> filteredFileList = new();
         private string? msiPath;
         private string? filterText;
 
@@ -83,6 +83,7 @@ namespace MSIExtract
                 this.OnPropertyChanged(nameof(this.MsiPath));
                 this.OnPropertyChanged(nameof(this.IsMsiLoaded));
                 this.OnPropertyChanged(nameof(this.Files));
+                this.OnPropertyChanged(nameof(this.FilteredFiles));
                 this.OnPropertyChanged(nameof(this.Tables));
                 this.OnPropertyChanged(nameof(this.MRUModel));
             }
@@ -102,7 +103,7 @@ namespace MSIExtract
         /// Gets a collection of the files installed by the MSI, filtered by the
         /// value of the <see cref="FilterText"/> property.
         /// </summary>
-        public MsiFile[] FilteredFiles => this.filteredFileList.ToArray();
+        public ObservableCollection<MsiFile> FilteredFiles => this.filteredFileList;
 
         /// <summary>
         /// Gets or Sets the text that will be used to filter the filelist.
@@ -190,7 +191,7 @@ namespace MSIExtract
 
             if (string.IsNullOrWhiteSpace(this.FilterText))
             {
-                this.filteredFileList.AddRange(this.fileList);
+                this.filteredFileList = new ObservableCollection<MsiFile>(this.fileList);
                 return;
             }
 
@@ -201,7 +202,7 @@ namespace MSIExtract
 
                 if (filenameMatch || directoryMatch)
                 {
-                    this.filteredFileList.Append(file);
+                    this.filteredFileList.Add(file);
                 }
             }
         }
