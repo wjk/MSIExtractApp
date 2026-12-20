@@ -127,6 +127,6 @@ public sealed partial class ExtractFilesPage : UserControl
         progressDialog.CompletedTitle = map.GetValue("ExtractDialogTitle_Completed").ValueAsString;
         progressDialog.CancelledTitle = map.GetValue("ExtractDialogTitle_Cancelled").ValueAsString;
         progressDialog.FailedTitle = map.GetValue("ExtractDialogTitle_Failed").ValueAsString;
-        await progressDialog.Start(this.XamlRoot);
+        await progressDialog.Show(this.XamlRoot);
     }
 }
