@@ -37,6 +37,12 @@
           "System.IO.Hashing": "11.0.0"
         }
       },
+      "Microsoft.Windows.CsWinRT": {
+        "type": "Direct",
+        "requested": "[2.3.1, )",
+        "resolved": "2.3.1",
+        "contentHash": "ojoYrj8m8mAx6LVxofQXgfvsReDTv2LQFeDgXt5Lw99r5fv7dCR19ybd1JN0OueaWvL+BNqv0E7zZCgqptP9zA=="
+      },
       "Microsoft.Windows.SDK.BuildTools": {
         "type": "Direct",
         "requested": "[10.0.28000.2957, )",
@@ -268,6 +274,7 @@
         "dependencies": {
           "DotNet.ReproducibleBuilds": "[1.2.39, )",
           "Microsoft.Windows.CSWin32": "[0.3.371, )",
+          "Microsoft.Windows.CsWinRT": "[2.3.1, )",
           "Microsoft.Windows.SDK.BuildTools": "[10.0.28000.*, )",
           "Microsoft.WindowsAppSDK": "[2.7.2, )"
         }
