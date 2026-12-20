@@ -27,4 +27,16 @@ public sealed partial class ExtractFilesPage : UserControl
     {
         this.tableView.SelectedItems.Clear();
     }
+
+    [WinRT.DynamicWindowsRuntimeCast(typeof(TextBox))]
+    private void SearchField_TextChanged(object sender, TextChangedEventArgs e)
+    {
+        TextBox box = (TextBox)sender;
+        string text = box.Text;
+
+        AppModel model = (AppModel)this.DataContext;
+        model.FilterText = text;
+
+        this.searchBoxLabel.Visibility = text.Length > 0 ? Microsoft.UI.Xaml.Visibility.Collapsed : Microsoft.UI.Xaml.Visibility.Visible;
+    }
 }

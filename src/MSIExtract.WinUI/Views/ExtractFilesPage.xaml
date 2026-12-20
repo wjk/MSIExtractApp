@@ -27,7 +27,7 @@
 
         <tv:TableView x:Name="tableView" CanSortColumns="False" CanReorderColumns="False" CanResizeColumns="False"
                       AutoGenerateColumns="False" HeadersVisibility="None" Grid.Row="0" Grid.ColumnSpan="4"
-                      ItemsSource="{x:Bind ((local:AppModel)DataContext).Files, Mode=OneWay}"
+                      ItemsSource="{x:Bind ((local:AppModel)DataContext).FilteredFiles, Mode=OneWay}"
                       SelectionMode="Extended" SelectionUnit="Row">
             <tv:TableView.Resources>
                 <ResourceDictionary>
@@ -77,5 +77,11 @@
                 Click="SelectAllButton_Click" Margin="0 8 8 0" />
         <Button Grid.Row="1" Grid.Column="1" Content="Select None" AccessKey="N"
                 Click="DeselectAllButton_Click" Margin="0 8 8 0" />
+
+        <TextBox Grid.Row="1" Grid.Column="2" HorizontalAlignment="Left" VerticalAlignment="Center"
+                 Margin="4 8 0 0" Width="320" TextWrapping="NoWrap" TextChanged="SearchField_TextChanged" />
+        <TextBlock x:Name="searchBoxLabel" Text="Enter search term here" Grid.Row="1" Grid.Column="2"
+                   HorizontalAlignment="Left" Margin="18 14 18 5" Foreground="{StaticResource TextFillColorDisabled}"
+                   IsHitTestVisible="False" />
     </Grid>
 </UserControl>
