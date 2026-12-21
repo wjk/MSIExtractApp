@@ -52,7 +52,12 @@ jobs:
          path: ~/.nuget/packages
          key: ${{ runner.os }}-nuget-${{ hashFiles('src/**/packages.lock.json') }}
 
-    - name: Build
+    - name: Build WPF Version
       working-directory: ./src/MSIExtract
       run: |
         dotnet build -c Release
+
+    - name: Build WinUI Version
+      working-directory: ./src/MSIExtract.WinUI
+      run: |
+        dotnet build -c Release /p:Platform=x64

@@ -61,7 +61,7 @@ namespace MSIExtract.Msi
             string query = "SELECT * FROM `{0}`";
             using (ViewWrapper view = new ViewWrapper(msidb.OpenView(query, tableName)))
             {
-                ArrayList /*<TableRow>*/ rows = new ArrayList(view.Records.Count);
+                List<TableRow> rows = new();
 
                 columns = view.Columns;
                 foreach (object[] values in view.Records)
@@ -73,7 +73,7 @@ namespace MSIExtract.Msi
                     }
                     rows.Add(new TableRow(valueCollection));
                 }
-                return (TableRow[]) rows.ToArray(typeof(TableRow));
+                return rows.ToArray();
             }
         }
 

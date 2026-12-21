@@ -33,9 +33,9 @@
       },
       "Microsoft.Windows.SDK.BuildTools.MSIX": {
         "type": "Direct",
-        "requested": "[1.7.261102100, )",
-        "resolved": "1.7.261102100",
-        "contentHash": "2iMu69T4eSxcwmI6zMPDt7nAVL2dL+G3XXRIz0cYnwej3qmP8pg/CLyxrvD7T8YSxyQrTJnO8zgafzHXDCijSA=="
+        "requested": "[1.7.251221100, )",
+        "resolved": "1.7.251221100",
+        "contentHash": "f4aIZJ0NUth2403oxrpR+9rxVzZVI6dabqB21u8ncnk8eJAKCs9m77E4iYAnvP1YwrRe4axz3f8+yUcttNSfEA=="
       },
       "Microsoft.Windows.SDK.BuildTools.WinApp": {
         "type": "Direct",

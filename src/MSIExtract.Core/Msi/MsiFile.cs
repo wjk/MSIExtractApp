@@ -31,6 +31,7 @@ namespace MSIExtract.Msi
     /// <summary>
     /// Represents a file in the msi file table/view.
     /// </summary>
+    [DebuggerDisplay("{LongFileName}")]
     public class MsiFile
     {
         public string File { get; private set; }
@@ -81,7 +82,7 @@ namespace MSIExtract.Msi
                 componentsByComponentTable[component.GetString("Component")] = component;
             }
 
-            ArrayList/*<MsiFile>*/ files = new ArrayList(rows.Length);
+            List<MsiFile> files = new();
             foreach (TableRow row in rows)
             {
                 MsiFile file = new MsiFile();
@@ -102,7 +103,7 @@ namespace MSIExtract.Msi
                 file.Directory = GetDirectoryForFile(file, allDirectories, componentsByComponentTable);
                 files.Add(file);
             }
-            return (MsiFile[])files.ToArray(typeof(MsiFile));
+            return files.ToArray();
         }
 
         private static MsiDirectory GetDirectoryForFile(MsiFile file, MsiDirectory[] allDirectories, IDictionary componentsByComponentTable)

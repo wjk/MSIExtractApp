@@ -1,0 +1,92 @@
+<UserControl x:Class="MSIExtract.Views.ExtractFilesPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="d"
+             xmlns:local="using:MSIExtract"
+             xmlns:views="using:MSIExtract.Views"
+             xmlns:msi="using:MSIExtract.Msi"
+             xmlns:tv="using:WinUI.TableView"
+             d:DataContext="{StaticResource DesignTimeAppModel}"
+             KeyDown="UserControl_KeyDown">
+    <UserControl.Resources>
+        <local:AppModel x:Key="DesignTimeAppModel" />
+    </UserControl.Resources>
+
+    <Grid Margin="8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <tv:TableView x:Name="tableView" CanSortColumns="False" CanReorderColumns="False" CanResizeColumns="False"
+                      AutoGenerateColumns="False" HeadersVisibility="None" Grid.Row="0" Grid.ColumnSpan="4"
+                      ItemsSource="{x:Bind ((local:AppModel)DataContext).FilteredFiles, Mode=OneWay}"
+                      SelectionMode="Extended" SelectionUnit="Row" SelectionChanged="TableView_SelectionChanged">
+            <tv:TableView.Resources>
+                <ResourceDictionary>
+                    <ResourceDictionary.ThemeDictionaries>
+                        <ResourceDictionary x:Key="Light">
+                            <StaticResource x:Key="TableViewRowBackgroundSelected" ResourceKey="SystemAccentColorLight3" />
+                        </ResourceDictionary>
+
+                        <ResourceDictionary x:Key="Dark">
+                            <StaticResource x:Key="TableViewRowBackgroundSelected" ResourceKey="SystemAccentColorDark3" />
+                        </ResourceDictionary>
+
+                        <ResourceDictionary x:Key="HighContrast">
+                            <StaticResource x:Key="TableViewRowBackgroundSelected" ResourceKey="SystemAccentColorLight3" />
+                        </ResourceDictionary>
+                    </ResourceDictionary.ThemeDictionaries>
+                </ResourceDictionary>
+            </tv:TableView.Resources>
+
+            <tv:TableView.Columns>
+                <tv:TableViewTemplateColumn Header="File" Width="*">
+                    <tv:TableViewTemplateColumn.CellTemplate>
+                        <DataTemplate x:DataType="msi:MsiFile">
+                            <Grid Margin="16 4 4 4">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <StackPanel Grid.Row="0" Margin="0 0 8 0" Orientation="Horizontal">
+                                    <TextBlock Text="File:" Margin="0 0 4 0" />
+                                    <TextBlock Text="{x:Bind Path=LongFileName}" FontWeight="Bold" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Row="1" Orientation="Horizontal">
+                                    <TextBlock Text="Directory:" Margin="0 0 4 0" />
+                                    <TextBlock Text="{x:Bind Path=Directory.FullPath}" />
+                                </StackPanel>
+                            </Grid>
+                        </DataTemplate>
+                    </tv:TableViewTemplateColumn.CellTemplate>
+                </tv:TableViewTemplateColumn>
+            </tv:TableView.Columns>
+        </tv:TableView>
+
+        <Button Grid.Row="1" Grid.Column="0" Content="Select All" AccessKey="A"
+                Click="SelectAllButton_Click" Margin="0 8 8 0" />
+        <Button Grid.Row="1" Grid.Column="1" Content="Select None" AccessKey="N"
+                Click="DeselectAllButton_Click" Margin="0 8 8 0" />
+
+        <TextBox Grid.Row="1" Grid.Column="2" HorizontalAlignment="Left" VerticalAlignment="Center"
+                 Margin="4 8 0 0" Width="320" TextWrapping="NoWrap" TextChanged="SearchField_TextChanged" />
+        <TextBlock x:Name="searchBoxLabel" Text="Enter search term here" Grid.Row="1" Grid.Column="2"
+                   HorizontalAlignment="Left" Margin="18 14 18 5" Foreground="{StaticResource TextFillColorDisabled}"
+                   IsHitTestVisible="False" />
+
+        <Button x:Name="extractButton" Grid.Row="1" Grid.Column="3" Content="Extract" AccessKey="E"
+                Style="{ThemeResource AccentButtonStyle}" IsEnabled="False" HorizontalAlignment="Right"
+                Click="ExtractButton_Click" Margin="0 8 4 0" />
+    </Grid>
+</UserControl>

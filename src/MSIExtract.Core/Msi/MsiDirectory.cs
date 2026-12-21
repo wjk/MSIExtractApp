@@ -218,7 +218,7 @@ namespace MSIExtract.Msi
             }
 
             //Now we have all directories in the table, create a structure for them based on their parents.
-            ArrayList rootDirectoriesList = new ArrayList();
+            List<MsiDirectory> rootDirectoriesList = new();
             foreach (MsiDirectory dir in directoriesByDirID.Values)
             {
                 // If the value of the Directory_Parent column is null...
@@ -238,7 +238,7 @@ namespace MSIExtract.Msi
                 parent._children.Add(dir);
             }
             // return the values:
-            rootDirectories = (MsiDirectory[])rootDirectoriesList.ToArray(typeof(MsiDirectory));
+            rootDirectories = rootDirectoriesList.ToArray();
 
             MsiDirectory[] allDirectoriesLocal = new MsiDirectory[directoriesByDirID.Values.Count];
             directoriesByDirID.Values.CopyTo(allDirectoriesLocal, 0);

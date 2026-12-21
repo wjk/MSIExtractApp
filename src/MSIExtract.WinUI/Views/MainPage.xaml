@@ -1,0 +1,84 @@
+<Page x:Class="MSIExtract.Views.MainPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="d"
+      d:DataContext="{StaticResource DesignTimeModel}"
+      xmlns:local="using:MSIExtract" xmlns:views="using:MSIExtract.Views" xmlns:controls="using:MSIExtract.Controls">
+    <Page.Resources>
+        <local:AppModel x:Key="DesignTimeModel" />
+    </Page.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <MenuBar Grid.Row="0">
+            <MenuBarItem Title="File" AccessKey="F">
+                <MenuFlyoutItem Text="Open..." AccessKey="O" Click="OpenMenuFlyoutItem_Click">
+                    <MenuFlyoutItem.KeyboardAccelerators>
+                        <KeyboardAccelerator Key="O" Modifiers="Control" />
+                    </MenuFlyoutItem.KeyboardAccelerators>
+                </MenuFlyoutItem>
+
+                <MenuFlyoutSubItem Text="Open Recent" AccessKey="R" x:Name="OpenRecentMenu" IsEnabled="False" />
+                <MenuFlyoutSeparator />
+
+                <MenuFlyoutItem Text="Exit" AccessKey="X" Click="ExitMenuFlyoutItem_Click" />
+            </MenuBarItem>
+
+            <MenuBarItem Title="Help" AccessKey="H">
+                <MenuFlyoutItem Text="Privacy Policy..." AccessKey="P" Click="PrivacyPolicyMenuFlyoutItem_Click" />
+                <MenuFlyoutItem Text="About" AccessKey="A" Click="AboutMenuFlyoutItem_Click" />
+            </MenuBarItem>
+        </MenuBar>
+
+        <controls:FilePicker x:Name="filePicker" FilePath="{x:Bind ((local:AppModel)DataContext).MsiPath, Mode=TwoWay}"
+                             Header="File:" HorizontalAlignment="Stretch" Grid.Row="1" Margin="8 4"
+                             OpenDialogFilter="MSI Files (*.msi, *.msm)|.msi;.msm" OpenDialogIdentifier="OpenMSIFileDialog" />
+
+        <TabView Grid.Row="2" Margin="8 0 8 8" CanDragTabs="False" CanReorderTabs="False"
+                 CanTearOutTabs="False" IsAddTabButtonVisible="False" HorizontalAlignment="Stretch"
+                 VerticalAlignment="Stretch" BorderThickness="2 1 2 2"
+                 BorderBrush="{ThemeResource TabViewBorderBrush}">
+            <TabView.Resources>
+                <ResourceDictionary>
+                    <ResourceDictionary.ThemeDictionaries>
+                        <ResourceDictionary x:Key="Light">
+                            <StaticResource x:Key="ItemBackground" ResourceKey="SolidBackgroundFillColorBase" />
+                        </ResourceDictionary>
+
+                        <ResourceDictionary x:Key="Dark">
+                            <StaticResource x:Key="ItemBackground" ResourceKey="SolidBackgroundFillColorBase" />
+                        </ResourceDictionary>
+
+                        <ResourceDictionary x:Key="HighContrast">
+                            <StaticResource x:Key="ItemBackground" ResourceKey="SystemColorWindowBrush" />
+                        </ResourceDictionary>
+                    </ResourceDictionary.ThemeDictionaries>
+                </ResourceDictionary>
+            </TabView.Resources>
+
+            <TabViewItem Header="Files" IsClosable="False"
+                         ToolTipService.ToolTip="View and extract the installed files.">
+                <TabViewItem.Content>
+                    <Border Background="{ThemeResource ItemBackground}">
+                        <views:ExtractFilesPage DataContext="{x:Bind DataContext}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+                    </Border>
+                </TabViewItem.Content>
+            </TabViewItem>
+
+            <TabViewItem Header="Tables" IsClosable="False"
+                         ToolTipService.ToolTip="View the contents of the installer's MSI tables.">
+                <TabViewItem.Content>
+                    <Border Background="{ThemeResource ItemBackground}">
+                        <views:TablesPage DataContext="{x:Bind DataContext}" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+                    </Border>
+                </TabViewItem.Content>
+            </TabViewItem>
+        </TabView>
+    </Grid>
+</Page>

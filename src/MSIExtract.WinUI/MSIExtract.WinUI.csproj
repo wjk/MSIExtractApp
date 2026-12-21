@@ -1,0 +1,60 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.26100.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <DefineConstants>DISABLE_XAML_GENERATED_MAIN;$(DefineConstants)</DefineConstants>
+    <NoWarn>CS8002;$(NoWarn)</NoWarn>
+
+    <RootNamespace>MSIExtract</RootNamespace>
+    <AssemblyName>MSIExtract</AssemblyName>
+
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon Condition="Exists('Assets\AppIcon.ico')">Assets\AppIcon.ico</ApplicationIcon>
+    <AssemblyTitle>MSI Viewer</AssemblyTitle>
+    <Platforms>x64;ARM64</Platforms>
+
+    <RuntimeIdentifiers>win-x64;win-arm64</RuntimeIdentifiers>
+    <RuntimeIdentifier Condition="'$(Platform)' == 'x64'">win-x64</RuntimeIdentifier>
+    <RuntimeIdentifier Condition="'$(Platform)' == 'ARM64'">win-arm64</RuntimeIdentifier>
+    <PublishProfile Condition="Exists('Properties\PublishProfiles\win-$(Platform).pubxml')">win-$(Platform).pubxml</PublishProfile>
+
+    <UseWinUI>true</UseWinUI>
+    <WinUISDKReferences>false</WinUISDKReferences>
+    <WindowsAppSDKSelfContained>false</WindowsAppSDKSelfContained>
+
+    <PublishAot>true</PublishAot>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <CsWinRTAotWarningLevel>3</CsWinRTAotWarningLevel>
+
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <!-- N.B. This must be kept in sync with the Package/Publisher/@Identity attribute in Package.appxmanifest -->
+    <PackageCertificateCommonName>CN=382B267D-6047-4C7A-8414-C3EC3B88FF82</PackageCertificateCommonName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Windows.CsWinRT" Version="2.3.1" />
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.2" />
+    <PackageReference Include="WinUI.TableView" Version="2.0.0-preview2" />
+
+    <ProjectReference Include="..\MSIExtract.Core\MSIExtract.Core.csproj" />
+    <ProjectReference Include="..\ShellCommandLib\ShellCommandLib.csproj" />
+    <ProjectReference Include="..\Shmuelie.WinRTServer\Shmuelie.WinRTServer.csproj" />
+    <ProjectReference Include="..\ShellCommandLib\ShellCommandLib.csproj" />
+
+    <ProjectReference Include="..\MSIExtract.WinUI.FileIconHelper\MSIExtract.WinUI.FileIconHelper.csproj" />
+    <ProjectReference Include="..\MSIExtract.WinUI.ProgressDialog\MSIExtract.WinUI.ProgressDialog.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Assets\AppIcon.ico" />
+    <PRIResource Include="Strings\**\*.resjson" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Manifest Include="$(ApplicationManifest)" />
+  </ItemGroup>
+</Project>

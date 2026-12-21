@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentDialog x:Class="MSIExtract.ProgressDialogs.ProgressDialogUI"
+               xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+               xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+               xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="d"
+               xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+               Title="Please wait..." Opened="ContentDialog_Opened"
+               CloseButtonText="Cancel" DefaultButton="None" CloseButtonClick="ContentDialog_CloseButtonClick">
+    <Grid Padding="8">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" HorizontalAlignment="Stretch" Margin="0 0 8 0"
+                BorderBrush="Transparent" Background="Transparent">
+            <ProgressBar x:Name="progressBar" Value="0" Minimum="0" Maximum="100" />
+        </Border>
+
+        <TextBlock x:Name="statusText" Grid.Row="1" MinHeight="100" Width="350" TextWrapping="WrapWholeWords"
+                   HorizontalAlignment="Stretch" HorizontalTextAlignment="Start" />
+    </Grid>
+</ContentDialog>
