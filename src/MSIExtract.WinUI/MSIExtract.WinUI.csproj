@@ -50,11 +50,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="Assets\AppIcon.ico">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      <CopyToPublishDirectory>IfDifferent</CopyToPublishDirectory>
-    </Content>
-
+    <Content Include="Assets\AppIcon.ico" />
     <PRIResource Include="Strings\**\*.resjson" />
   </ItemGroup>
 
