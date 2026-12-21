@@ -28,21 +28,16 @@
                     <ResourceDictionary.ThemeDictionaries>
                         <ResourceDictionary x:Key="Light">
                             <StaticResource x:Key="TableViewRowBackgroundSelected" ResourceKey="SystemAccentColorLight3" />
-                            <FontWeight x:Key="EmptyTextFontWeight">Light</FontWeight>
                         </ResourceDictionary>
 
                         <ResourceDictionary x:Key="Dark">
                             <StaticResource x:Key="TableViewRowBackgroundSelected" ResourceKey="SystemAccentColorDark3" />
-                            <FontWeight x:Key="EmptyTextFontWeight">Light</FontWeight>
                         </ResourceDictionary>
 
                         <ResourceDictionary x:Key="HighContrast">
                             <StaticResource x:Key="TableViewRowBackgroundSelected" ResourceKey="SystemAccentColorLight3" />
-                            <FontWeight x:Key="EmptyTextFontWeight">Normal</FontWeight>
                         </ResourceDictionary>
                     </ResourceDictionary.ThemeDictionaries>
-
-                    <controls:BooleanToVisibilityConverter x:Key="EmptyFlagToVisibilityConverter" Invert="False" />
                 </ResourceDictionary>
             </tv:TableView.Resources>
 
@@ -51,15 +46,7 @@
                     <tv:TableViewTemplateColumn.CellTemplate>
                         <DataTemplate x:DataType="msi:TableWithData">
                             <Grid Margin="16 4">
-                                <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="Auto" />
-                                </Grid.ColumnDefinitions>
-
                                 <TextBlock Text="{x:Bind Path=Name}" VerticalAlignment="Center" HorizontalAlignment="Left" />
-                                <TextBlock Text="(Empty)" FontWeight="{ThemeResource EmptyTextFontWeight}"
-                                           VerticalAlignment="Center" HorizontalAlignment="Right"
-                                           Visibility="{x:Bind Path=IsEmpty, Converter={StaticResource EmptyFlagToVisibilityConverter}}" />
                             </Grid>
                         </DataTemplate>
                     </tv:TableViewTemplateColumn.CellTemplate>
