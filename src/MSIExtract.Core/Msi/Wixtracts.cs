@@ -414,8 +414,7 @@ namespace MSIExtract.Msi
                 {
                     using (record)
                     {
-                        const int MsiInterop_Media_Cabinet = 4;
-                        string cabSourceName = (string)record[MsiInterop_Media_Cabinet];
+                        string cabSourceName = (string)record["Cabinet"];
                         if (string.IsNullOrEmpty(cabSourceName))
                         {
                             Debug.Print("Empty Cabinet value in Media table. This happens, but it's rare and it's weird!");
