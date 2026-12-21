@@ -123,7 +123,16 @@ public sealed partial class ExtractFilesPage : UserControl
         }
 
         ProgressDialog progressDialog = new ProgressDialog(ExtractThread);
-        progressDialog.Title = map.GetValue(filesToExtract.Length > 0 ? "ExtractDialogTitle_Plural" : "ExtractDialogTitle_Singular").ValueAsString;
+
+        if (filesToExtract.Length > 0)
+        {
+            progressDialog.Title = string.Format(map.GetValue("ExtractDialogTitle_Plural").ValueAsString, filesToExtract.Length);
+        }
+        else
+        {
+            progressDialog.Title = map.GetValue("ExtractDialogTitle_Singular").ValueAsString;
+        }
+
         progressDialog.CompletedTitle = map.GetValue("ExtractDialogTitle_Completed").ValueAsString;
         progressDialog.CancelledTitle = map.GetValue("ExtractDialogTitle_Cancelled").ValueAsString;
         progressDialog.FailedTitle = map.GetValue("ExtractDialogTitle_Failed").ValueAsString;
