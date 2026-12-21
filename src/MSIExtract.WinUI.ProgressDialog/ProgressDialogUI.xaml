@@ -12,10 +12,9 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <Border Grid.Row="0" Height="24" HorizontalAlignment="Stretch" Margin="0 0 8 0"
+        <Border Grid.Row="0" HorizontalAlignment="Stretch" Margin="0 0 8 0"
                 BorderBrush="Transparent" Background="Transparent">
-            <ProgressBar x:Name="progressBar" Value="0" Minimum="0" Maximum="100"
-                         HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
+            <ProgressBar x:Name="progressBar" Value="0" Minimum="0" Maximum="100" />
         </Border>
 
         <TextBlock x:Name="statusText" Grid.Row="1" MinHeight="100" Width="350" TextWrapping="WrapWholeWords"
