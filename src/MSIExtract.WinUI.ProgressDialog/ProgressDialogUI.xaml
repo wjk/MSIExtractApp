@@ -18,7 +18,7 @@
                          HorizontalAlignment="Stretch" VerticalAlignment="Stretch" />
         </Border>
 
-        <TextBlock x:Name="statusText" Grid.Row="1" MinHeight="100"
+        <TextBlock x:Name="statusText" Grid.Row="1" MinHeight="100" Width="350" TextWrapping="WrapWholeWords"
                    HorizontalAlignment="Stretch" HorizontalTextAlignment="Start" />
     </Grid>
 </ContentDialog>
