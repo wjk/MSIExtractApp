@@ -101,14 +101,6 @@ jobs:
                   exit 1
                 }
 
-                $bundles = (dir *_Test | dir -Include *.msixbundle)
-                if ($bundles.Length -ne 0) {
-                  mv $bundles[0].FullName MSIViewer_${{ steps.update_version.outputs.version }}_Sideload.msixbundle -Verbose
-                } else {
-                  Write-Error "Could not find any msixbundle files"
-                  exit 1
-                }
-
             - name: Generate SBOM
               uses: anchore/sbom-action@v0
               with:
@@ -124,12 +116,10 @@ jobs:
                 files: |
                   bin/MSIExtract.spdx.json
                   bin/AppxPackages/MSIViewer_${{ steps.update_version.outputs.version }}.msixupload
-                  bin/AppxPackages/MSIViewer_${{ steps.update_version.outputs.version }}_Sideload.msixbundle
 
             - name: Attest Build
               uses: actions/attest@v4.2.2
               with:
                 subject-path: |
                   bin/AppxPackages/MSIViewer_${{ steps.update_version.outputs.version }}.msixupload
-                  bin/AppxPackages/MSIViewer_${{ steps.update_version.outputs.version }}_Sideload.msixbundle
                 sbom-path: bin/MSIExtract.spdx.json
