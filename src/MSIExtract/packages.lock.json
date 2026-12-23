@@ -2,101 +2,10 @@
   "version": 1,
   "dependencies": {
     "net10.0-windows10.0.22000": {
-      "Dirkster.MRULib": {
-        "type": "Direct",
-        "requested": "[1.3.0, )",
-        "resolved": "1.3.0",
-        "contentHash": "PoAAwIgisBYWrTJjWHIMvB8FuQGqZI4GncvrN59VtjHBvxvIEEzFGxER5K00e4KSwCHdwn/s57DhP+aYLRbCnA=="
-      },
       "DotNet.ReproducibleBuilds": {
-        "type": "Direct",
-        "requested": "[1.2.39, )",
+        "type": "Transitive",
         "resolved": "1.2.39",
         "contentHash": "fcFN01tDTIQqDuTwr1jUQK/geofiwjG5DycJQOnC72i1SsLAk1ELe+apBOuZ11UMQG8YKFZG1FgvjZPbqHyatg=="
-      },
-      "Microsoft.SourceLink.GitHub": {
-        "type": "Direct",
-        "requested": "[11.0.100, )",
-        "resolved": "11.0.100",
-        "contentHash": "aBHHGAxLog2OC1nbXyCFyfy1lG9qwYO/COBPc/5cJEqbXpiznmz+wxLU+TVrI+2LzQYFSKpn7pk+RHtx9eHe9w==",
-        "dependencies": {
-          "Microsoft.Build.Tasks.Git": "11.0.100",
-          "Microsoft.SourceLink.Common": "11.0.100",
-          "System.IO.Hashing": "11.0.0"
-        }
-      },
-      "Microsoft.Windows.SDK.BuildTools": {
-        "type": "Direct",
-        "requested": "[10.0.28000.2957, )",
-        "resolved": "10.0.28000.2957",
-        "contentHash": "nTsRheC9AO+if3BykWkRJ4QXkIMfkqufnBFPIcSEOj7rnX60fqiGrORnxzVFnIXJvsMIjlDOvs/K5EzMLA2RKQ=="
-      },
-      "Microsoft.Windows.SDK.BuildTools.MSIX": {
-        "type": "Direct",
-        "requested": "[1.7.251221100, )",
-        "resolved": "1.7.251221100",
-        "contentHash": "f4aIZJ0NUth2403oxrpR+9rxVzZVI6dabqB21u8ncnk8eJAKCs9m77E4iYAnvP1YwrRe4axz3f8+yUcttNSfEA=="
-      },
-      "Microsoft.Windows.SDK.BuildTools.WinApp": {
-        "type": "Direct",
-        "requested": "[0.8.0, )",
-        "resolved": "0.8.0",
-        "contentHash": "Dc5mlJAypeWELkicp2CJronPZ3TGEDEGaUJZUzSr/cbqojkQ4ws5a2+Gpq9FOl5jjYVtg2QI8Bee2knULqvU1Q=="
-      },
-      "Nerdbank.GitVersioning": {
-        "type": "Direct",
-        "requested": "[3.10.94, )",
-        "resolved": "3.10.94",
-        "contentHash": "sn6gFIx6bwFj3Me0XGmek3gLZi/MZC8C4tRLwslXGeBcXcVxvFpZyDrQA93G8TiYgxTS7J7triKB7hj5wXzSxA=="
-      },
-      "Ookii.Dialogs.Wpf": {
-        "type": "Direct",
-        "requested": "[5.0.1, )",
-        "resolved": "5.0.1",
-        "contentHash": "iZNnZwqTpK0cfR0vkotncP1c025/PHlIdzc7iEKBYwhVv1V0zXp9/RT/O0kMhsmlwXqRxxbE4pdhfinbJXtjPg=="
-      },
-      "StyleCop.Analyzers": {
-        "type": "Direct",
-        "requested": "[1.3.180, )",
-        "resolved": "1.3.180",
-        "contentHash": "/TDyrO3tUJOsnyTazvaX+qwwBt4aixQLNLtxmkyWQZE94IOZ9PnClHrwKUVn/NSXdXUUWrKMHTtlxUkZ1F8JWg=="
-      },
-      "Sunburst.MRTCore": {
-        "type": "Direct",
-        "requested": "[2.0.7, )",
-        "resolved": "2.0.7",
-        "contentHash": "K9WvI/PKn68PcvPqpMeukkMHw2Y01TDJQrlwxAFQqE92yXhMdVeEk8DzpFT1JbHLA8CBzGvxasVJ8tMVsQPpxw=="
-      },
-      "Vanara.PInvoke.Shell32": {
-        "type": "Direct",
-        "requested": "[5.0.8, )",
-        "resolved": "5.0.8",
-        "contentHash": "EJgaXxx05mktd4vmR/1n16Kdy1zs2I4A9y8I1udt42TtQSsUDyEKqqLIp6nLIfDL+hUgR+2M4FFA/RWcVhUnIQ==",
-        "dependencies": {
-          "Vanara.Core": "5.0.8",
-          "Vanara.PInvoke.ComCtl32": "5.0.8",
-          "Vanara.PInvoke.Ole": "5.0.8",
-          "Vanara.PInvoke.ShlwApi": "5.0.8"
-        }
-      },
-      "WpfAnalyzers": {
-        "type": "Direct",
-        "requested": "[2.4.5, )",
-        "resolved": "2.4.5",
-        "contentHash": "ODLHPLzsUz4FpbBMdGLmfORuN7UxMP4EAJbNnfjftCzFZbdhme0or9BWZawrEWHMLnLLbWGmNifZSNTPNlPluw=="
-      },
-      "Microsoft.Build.Tasks.Git": {
-        "type": "Transitive",
-        "resolved": "11.0.100",
-        "contentHash": "juE7HH7MfWolKodshqdxaJjFK3A4wp/UqMN69sVtBBU2hT2Bs1vwjAy0dwdsIUFlff0jEOqT7qcXQiD8l3+z3A==",
-        "dependencies": {
-          "System.IO.Hashing": "11.0.0"
-        }
-      },
-      "Microsoft.SourceLink.Common": {
-        "type": "Transitive",
-        "resolved": "11.0.100",
-        "contentHash": "7BbbX7EWxjEEU1Evc5hPF7aoncC/qq0avTgyUQN7fXXexWbfy4PgDFd35U90wdomwBGkn1zaYTW7kdwxiVdtnQ=="
       },
       "Microsoft.Windows.CsWin32": {
         "type": "Transitive",
@@ -124,96 +33,6 @@
         "contentHash": "IM50tb/+UIwBr9FMr6ZKcZjCMW+Axo6NjGqKxgjUfyCY8dRnYUfrJEXxAaXoWtYP4X8EmASmC1Jtwh4XucseZg==",
         "dependencies": {
           "Microsoft.Windows.SDK.Win32Metadata": "63.0.31-preview"
-        }
-      },
-      "System.IO.Hashing": {
-        "type": "Transitive",
-        "resolved": "11.0.0",
-        "contentHash": "U+Bv2qCYt6eONi+arSP0QIp4uTO6os6uceBsqiAwruZ+Wo2HrRhO/0tj38M9URJtS+4DhAtT3ka2TGNFYsnhyQ=="
-      },
-      "Vanara.Core": {
-        "type": "Transitive",
-        "resolved": "5.0.8",
-        "contentHash": "o7BEq3KuLK1J4TVRuaoX7wv0SMoFFwSKglZCpWSYtxPiIYUeQ0JLNyG1/2E4e0J1T5CbzZy56y03S0zO33/9wQ=="
-      },
-      "Vanara.PInvoke.ComCtl32": {
-        "type": "Transitive",
-        "resolved": "5.0.8",
-        "contentHash": "ZYa2GNmyxttTdNVyQqLqd+JRpHR+03JplbV2hobsoKc797TBLLC0T0JtW5TA/+7pG9knGvxTMwVOXbssfAoBjQ==",
-        "dependencies": {
-          "Vanara.Core": "5.0.8",
-          "Vanara.PInvoke.User32": "5.0.8"
-        }
-      },
-      "Vanara.PInvoke.Cryptography": {
-        "type": "Transitive",
-        "resolved": "5.0.8",
-        "contentHash": "BmwKE+cgCG4xRESNzAssRlrzmSOmWq7Wuu2hQ6yDbu5coTii/if9DcMH6HQFWnXkdmeZLKKAvvuT5rwwdPX/7w==",
-        "dependencies": {
-          "Vanara.Core": "5.0.8"
-        }
-      },
-      "Vanara.PInvoke.Gdi32": {
-        "type": "Transitive",
-        "resolved": "5.0.8",
-        "contentHash": "B5zvmPGxV8SPrA3HKWwnpeaeHi3sQhZ/nMAfz1hM7aaDMOL2bll7Aqf7WWdKzn0ZF+2eR13Z3CDWvqniGLU29w==",
-        "dependencies": {
-          "Vanara.Core": "5.0.8"
-        }
-      },
-      "Vanara.PInvoke.Kernel32": {
-        "type": "Transitive",
-        "resolved": "5.0.8",
-        "contentHash": "wMbnoPky02qu+ftcy5AEtMTBVg9p3rtdj/uYgtRag0auZ0WPTUVXd5HCAnMDgA4yJs3o6wS/siy1gxl413UV+g==",
-        "dependencies": {
-          "Vanara.Core": "5.0.8"
-        }
-      },
-      "Vanara.PInvoke.Ole": {
-        "type": "Transitive",
-        "resolved": "5.0.8",
-        "contentHash": "c2iepqjD4S3nHRSF1mMdxdWAL9AQlq/w/JnlwsV3oJyklu0lf4wNVW+e9TkXZsx+9xuiboAx1ofu2ic0ruDIIw==",
-        "dependencies": {
-          "Vanara.Core": "5.0.8",
-          "Vanara.PInvoke.Rpc": "5.0.8"
-        }
-      },
-      "Vanara.PInvoke.Rpc": {
-        "type": "Transitive",
-        "resolved": "5.0.8",
-        "contentHash": "8cgMx9q8TY6riXLY2WM6VQ95Y7u0OhZ+wz8hHySH2uIsZW46WhCTzlNk2t8Z80mq/4r3iO5hF43vEYB47lGWZA==",
-        "dependencies": {
-          "Vanara.Core": "5.0.8",
-          "Vanara.PInvoke.Security": "5.0.8"
-        }
-      },
-      "Vanara.PInvoke.Security": {
-        "type": "Transitive",
-        "resolved": "5.0.8",
-        "contentHash": "Rfx4z3hgEOK9bvHmekpYbsXTa0WcJNE1wHKmyaOCdOtuYb9qWW9100lkHYHnLYUh+0oTa6rJSadln/Lw1pnoZg==",
-        "dependencies": {
-          "Vanara.Core": "5.0.8",
-          "Vanara.PInvoke.Cryptography": "5.0.8",
-          "Vanara.PInvoke.Kernel32": "5.0.8"
-        }
-      },
-      "Vanara.PInvoke.ShlwApi": {
-        "type": "Transitive",
-        "resolved": "5.0.8",
-        "contentHash": "s35ra/Tn0YQFUhQ7jrLkjL+1lG33KnPo6H/iQKks3DTfoMdcdqj7Wg1VXrwSuhB44lS5VXS+vyNUlXL02CxAzg==",
-        "dependencies": {
-          "Vanara.Core": "5.0.8",
-          "Vanara.PInvoke.Kernel32": "5.0.8"
-        }
-      },
-      "Vanara.PInvoke.User32": {
-        "type": "Transitive",
-        "resolved": "5.0.8",
-        "contentHash": "9usOK/ZNraX3cyWPTly4A9DDYePWbmuuqLXXN/FDSWvQb3Sv8siFYMycIqaO50pHlhlSz/wFpiN6m2aEep3rmw==",
-        "dependencies": {
-          "Vanara.Core": "5.0.8",
-          "Vanara.PInvoke.Gdi32": "5.0.8",
-          "Vanara.PInvoke.Kernel32": "5.0.8"
         }
       },
       "acrylicwindow": {
@@ -277,21 +96,7 @@
         }
       }
     },
-    "net10.0-windows10.0.22000/win-arm64": {
-      "Sunburst.MRTCore": {
-        "type": "Direct",
-        "requested": "[2.0.7, )",
-        "resolved": "2.0.7",
-        "contentHash": "K9WvI/PKn68PcvPqpMeukkMHw2Y01TDJQrlwxAFQqE92yXhMdVeEk8DzpFT1JbHLA8CBzGvxasVJ8tMVsQPpxw=="
-      }
-    },
-    "net10.0-windows10.0.22000/win-x64": {
-      "Sunburst.MRTCore": {
-        "type": "Direct",
-        "requested": "[2.0.7, )",
-        "resolved": "2.0.7",
-        "contentHash": "K9WvI/PKn68PcvPqpMeukkMHw2Y01TDJQrlwxAFQqE92yXhMdVeEk8DzpFT1JbHLA8CBzGvxasVJ8tMVsQPpxw=="
-      }
-    }
+    "net10.0-windows10.0.22000/win-arm64": {},
+    "net10.0-windows10.0.22000/win-x64": {}
   }
 }

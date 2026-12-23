@@ -39,6 +39,11 @@ namespace MSIExtract
         public event PropertyChangedEventHandler? PropertyChanged;
 
         /// <summary>
+        /// Raised when the MSI file specified cannot be loaded.
+        /// </summary>
+        public event EventHandler<FileLoadErrorEventArgs>? FileLoadError;
+
+        /// <summary>
         /// Gets or sets the absolute path to the MSI file being read.
         /// </summary>
         [SuppressMessage("Design", "CA1031:Do not catch general exception types", Justification = "Catch-all to avoid crashing program")]
@@ -51,7 +56,18 @@ namespace MSIExtract
 
             set
             {
+                string? oldValue = this.MsiPath;
                 this.msiPath = value;
+
+                void Load(MsiDataContainer container)
+                {
+                    this.fileList = new ObservableCollection<MsiFile>(container.Files);
+                    this.RefilterFileList();
+                    this.Tables = new ObservableCollection<TableWithData>(container.Tables);
+
+                    this.MRUModel.AddFile(this.msiPath!);
+                    this.SaveMRU();
+                }
 
                 if (this.msiPath != null)
                 {
@@ -60,19 +76,34 @@ namespace MSIExtract
                     try
                     {
                         container = MsiDataContainer.CreateFromPath(new LessIO.Path(this.msiPath));
+                        Load(container);
                     }
                     catch
                     {
-                        // MainWindow.ShowInvalidFileErrorCommand.Execute(value, null);
-                        return;
+                        this.FileLoadError?.Invoke(this, new(this.msiPath));
+
+                        try
+                        {
+                            if (oldValue != null)
+                            {
+                                this.msiPath = oldValue;
+                                container = MsiDataContainer.CreateFromPath(new LessIO.Path(this.msiPath));
+                                Load(container);
+                            }
+                            else
+                            {
+                                this.msiPath = null;
+                                this.fileList.Clear();
+                                this.Tables = new ObservableCollection<TableWithData>();
+                            }
+                        }
+                        catch
+                        {
+                            // Swallow the error. There's not much we can do if the old file also
+                            // won't load, because firing FileLoadError again would cause a crash
+                            // due to multiple open ContentDialogs.
+                        }
                     }
-
-                    this.fileList = new ObservableCollection<MsiFile>(container.Files);
-                    this.RefilterFileList();
-                    this.Tables = new ObservableCollection<TableWithData>(container.Tables);
-
-                    this.MRUModel.AddFile(this.msiPath);
-                    this.SaveMRU();
                 }
                 else
                 {
@@ -205,6 +236,20 @@ namespace MSIExtract
                     this.filteredFileList.Add(file);
                 }
             }
+        }
+
+        /// <summary>
+        /// Provides data for the <see cref="FileLoadError"/> event.
+        /// </summary>
+        /// <param name="filePath">
+        /// The path to the file that could not be loaded.
+        /// </param>
+        public sealed class FileLoadErrorEventArgs(string filePath) : EventArgs
+        {
+            /// <summary>
+            /// Gets the path to the file that could not be loaded.
+            /// </summary>
+            public string FilePath => filePath;
         }
     }
 }
