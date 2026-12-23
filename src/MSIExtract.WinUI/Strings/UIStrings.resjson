@@ -12,5 +12,9 @@
 
   "ExtractMessage_Preparing": "Initializing extraction",
   "ExtractMessage_Decompressing": "Decompressing CAB file",
-  "ExtractMessage_Finishing": "Finishing up"
+  "ExtractMessage_Finishing": "Finishing up",
+
+  "LoadError_Title": "The file \"{0}\" could not be opened.",
+  "LoadError_Message": "It may not be a valid MSI file.",
+  "LoadError_OKButton": "OK"
 }

@@ -21,6 +21,8 @@ public sealed partial class MainPage : Page
         return manager.MainResourceMap.GetSubtree("UIStrings").GetValue("ClearRecentItemsMenuItemText").ValueAsString;
     });
 
+    private bool loadErrorDialogShowing = false;
+
     /// <summary>
     /// Initializes a new instance of the <see cref="MainPage"/> class.
     /// </summary>
@@ -31,6 +33,7 @@ public sealed partial class MainPage : Page
         AppModel model = new AppModel();
         this.DataContext = model;
 
+        model.FileLoadError += this.Model_FileLoadError;
         model.PropertyChanged += this.Model_PropertyChanged;
         this.FillOpenRecentMenu(model);
     }
@@ -45,6 +48,28 @@ public sealed partial class MainPage : Page
         }
 
         base.OnNavigatedTo(e);
+    }
+
+    private async void Model_FileLoadError(object? sender, AppModel.FileLoadErrorEventArgs e)
+    {
+        if (this.loadErrorDialogShowing)
+        {
+            return;
+        }
+
+        ResourceManager manager = new ResourceManager();
+        ResourceMap map = manager.MainResourceMap.GetSubtree("UIStrings");
+
+        ContentDialog dialog = new ContentDialog();
+        dialog.Title = string.Format(map.GetValue("LoadError_Title").ValueAsString, Path.GetFileName(e.FilePath));
+        dialog.Content = map.GetValue("LoadError_Message").ValueAsString;
+        dialog.CloseButtonText = map.GetValue("LoadError_OKButton").ValueAsString;
+        dialog.DefaultButton = ContentDialogButton.Close;
+
+        dialog.XamlRoot = this.XamlRoot;
+        this.loadErrorDialogShowing = true;
+        await dialog.ShowAsync();
+        this.loadErrorDialogShowing = false;
     }
 
     private void Model_PropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
