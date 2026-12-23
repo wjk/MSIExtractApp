@@ -6,7 +6,7 @@
                xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="d"
                xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
                Title="About MSI Viewer" CloseButtonText="OK" DefaultButton="Close"
-               Opened="ContentDialog_Opened">
+               Opened="ContentDialog_Opened" x:Uid="/XamlStrings/AboutDialog">
     <Grid Padding="8">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
@@ -19,11 +19,11 @@
                    TextWrapping="WrapWholeWords" FontWeight="Bold" />
 
         <TextBlock Grid.Row="1" Text="Copyright © 2019-2020 William Kent. Licensed under the MIT License."
-                   Margin="11 0 0 8" TextWrapping="WrapWholeWords" />
+                   Margin="11 0 0 8" TextWrapping="WrapWholeWords" x:Uid="/XamlStrings/AboutDialogCopyrightText" />
 
         <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0 0 0 8">
-            <HyperlinkButton Content="View on GitHub" Click="ShowGitHubHyperlinkButton_Click" Margin="0 0 2 0" />
-            <HyperlinkButton Content="Third-Party Notices" Click="ThirdPartyNoticesHyperlinkButton_Click" />
+            <HyperlinkButton Content="View on GitHub" Click="ShowGitHubHyperlinkButton_Click" Margin="0 0 2 0" x:Uid="/XamlStrings/AboutDialogGitHubLink" />
+            <HyperlinkButton Content="Third-Party Notices" Click="ThirdPartyNoticesHyperlinkButton_Click" x:Uid="/XamlStrings/AboutDialogTPNLink5" />
         </StackPanel>
 
         <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="11 0 16 0">

@@ -4,7 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:local="using:MSIExtract"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="d"
-        Title="MSI Viewer">
+        Title="MSI Viewer" x:Uid="/XamlStrings/MainWindow">
     <Window.SystemBackdrop>
         <DesktopAcrylicBackdrop />
     </Window.SystemBackdrop>
@@ -15,7 +15,7 @@
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <TitleBar x:Name="AppTitleBar" Title="MSI Viewer" />
+        <TitleBar x:Name="AppTitleBar" Title="MSI Viewer" x:Uid="/XamlStrings/MainWindowTitleBar" />
 
         <!--
             The Frame hosts pages for your application content. Add your UI to
