@@ -168,7 +168,7 @@
   <data name="MainFilePicker.Header" xml:space="preserve">
     <value>File:</value>
   </data>
-  <data name="FilePickerChooseButton.Text" xml:space="preserve">
+  <data name="FilePickerChooseButton.Content" xml:space="preserve">
     <value>Choose...</value>
   </data>
   <data name="FilesTab.Header" xml:space="preserve">
