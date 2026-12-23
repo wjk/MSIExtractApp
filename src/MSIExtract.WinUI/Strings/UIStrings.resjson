@@ -16,5 +16,10 @@
 
   "LoadError_Title": "The file \"{0}\" could not be opened.",
   "LoadError_Message": "It may not be a valid MSI file.",
-  "LoadError_OKButton": "OK"
+  "LoadError_OKButton": "OK",
+
+  "RecentFileNotFoundError_Title": "The file \"{0}\" was not found.",
+  "RecentFileNotFoundError_Message": "Do you want to remove it from the Recent Files list?",
+  "RecentFileNotFoundError_RemoveButton": "Remove",
+  "RecentFileNotFoundError_CancelButton": "Cancel"
 }

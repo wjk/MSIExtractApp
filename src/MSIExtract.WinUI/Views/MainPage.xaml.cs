@@ -132,12 +132,36 @@ public sealed partial class MainPage : Page
     }
 
     [WinRT.DynamicWindowsRuntimeCast(typeof(MenuFlyoutItem))]
-    private void OpenRecentMenuFlyoutItem_Click(object sender, RoutedEventArgs e)
+    private async void OpenRecentMenuFlyoutItem_Click(object sender, RoutedEventArgs e)
     {
         MenuFlyoutItem item = (MenuFlyoutItem)sender;
         AppModel model = (AppModel)this.DataContext;
 
-        model.MsiPath = (string)item.CommandParameter;
+        string path = (string)item.CommandParameter;
+        if (!File.Exists(path))
+        {
+            ResourceManager manager = new ResourceManager();
+            ResourceMap map = manager.MainResourceMap.GetSubtree("UIStrings");
+
+            ContentDialog dialog = new ContentDialog();
+            dialog.Title = string.Format(map.GetValue("RecentFileNotFoundError_Title").ValueAsString, Path.GetFileName(path));
+            dialog.Content = map.GetValue("RecentFileNotFoundError_Message").ValueAsString;
+            dialog.PrimaryButtonText = map.GetValue("RecentFileNotFoundError_RemoveButton").ValueAsString;
+            dialog.CloseButtonText = map.GetValue("RecentFileNotFoundError_CancelButton").ValueAsString;
+            dialog.DefaultButton = ContentDialogButton.Primary;
+
+            dialog.XamlRoot = this.XamlRoot;
+            ContentDialogResult result = await dialog.ShowAsync();
+
+            if (result == ContentDialogResult.Primary)
+            {
+                model.RemoveMRUItem(path);
+            }
+
+            return;
+        }
+
+        model.MsiPath = path;
     }
 
     private async void OpenMenuFlyoutItem_Click(object sender, RoutedEventArgs e)
