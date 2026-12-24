@@ -68,7 +68,16 @@ public sealed partial class MainPage : Page
 
         dialog.XamlRoot = this.XamlRoot;
         this.loadErrorDialogShowing = true;
-        await dialog.ShowAsync();
+
+        try
+        {
+            await dialog.ShowAsync();
+        }
+        catch
+        {
+            // Swallow the error to avoid crashing the process.
+        }
+
         this.loadErrorDialogShowing = false;
     }
 
