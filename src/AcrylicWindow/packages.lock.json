@@ -84,6 +84,8 @@
         "resolved": "11.0.0",
         "contentHash": "U+Bv2qCYt6eONi+arSP0QIp4uTO6os6uceBsqiAwruZ+Wo2HrRhO/0tj38M9URJtS+4DhAtT3ka2TGNFYsnhyQ=="
       }
-    }
+    },
+    "net10.0-windows10.0.22000/win-arm64": {},
+    "net10.0-windows10.0.22000/win-x64": {}
   }
 }
