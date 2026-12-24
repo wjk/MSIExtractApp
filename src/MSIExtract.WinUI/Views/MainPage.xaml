@@ -17,26 +17,28 @@
         </Grid.RowDefinitions>
 
         <MenuBar Grid.Row="0">
-            <MenuBarItem Title="File" AccessKey="F">
-                <MenuFlyoutItem Text="Open..." AccessKey="O" Click="OpenMenuFlyoutItem_Click">
+            <MenuBarItem Title="File" AccessKey="F" x:Uid="/XamlStrings/FileMenu">
+                <MenuFlyoutItem Text="Open..." AccessKey="O" Click="OpenMenuFlyoutItem_Click" x:Uid="/XamlStrings/OpenMenuItem">
                     <MenuFlyoutItem.KeyboardAccelerators>
                         <KeyboardAccelerator Key="O" Modifiers="Control" />
                     </MenuFlyoutItem.KeyboardAccelerators>
                 </MenuFlyoutItem>
 
-                <MenuFlyoutSubItem Text="Open Recent" AccessKey="R" x:Name="OpenRecentMenu" IsEnabled="False" />
+                <MenuFlyoutSubItem Text="Open Recent" x:Name="OpenRecentMenu" AccessKey="R" IsEnabled="False" x:Uid="/XamlStrings/OpenRecentMenuItem" />
                 <MenuFlyoutSeparator />
 
-                <MenuFlyoutItem Text="Exit" AccessKey="X" Click="ExitMenuFlyoutItem_Click" />
+                <MenuFlyoutItem Text="Exit" AccessKey="X" Click="ExitMenuFlyoutItem_Click" x:Uid="/XamlStrings/ExitMenuItem" />
             </MenuBarItem>
 
-            <MenuBarItem Title="Help" AccessKey="H">
-                <MenuFlyoutItem Text="Privacy Policy..." AccessKey="P" Click="PrivacyPolicyMenuFlyoutItem_Click" />
-                <MenuFlyoutItem Text="About" AccessKey="A" Click="AboutMenuFlyoutItem_Click" />
+            <MenuBarItem Title="Help" AccessKey="H" x:Uid="/XamlStrings/HelpMenu">
+                <MenuFlyoutItem Text="Privacy Policy..." AccessKey="P" Click="PrivacyPolicyMenuFlyoutItem_Click"
+                                x:Uid="PrivacyMenuItem" />
+                <MenuFlyoutItem Text="About" AccessKey="A" Click="AboutMenuFlyoutItem_Click" x:Uid="/XamlStrings/AboutMenuItem" />
             </MenuBarItem>
         </MenuBar>
 
-        <controls:FilePicker x:Name="filePicker" FilePath="{x:Bind ((local:AppModel)DataContext).MsiPath, Mode=TwoWay}"
+        <controls:FilePicker x:Name="filePicker" x:Uid="/XamlStrings/MainFilePicker"
+                             FilePath="{x:Bind ((local:AppModel)DataContext).MsiPath, Mode=TwoWay}"
                              Header="File:" HorizontalAlignment="Stretch" Grid.Row="1" Margin="8 4"
                              OpenDialogFilter="MSI Files (*.msi, *.msm)|.msi;.msm" OpenDialogIdentifier="OpenMSIFileDialog" />
 
@@ -62,7 +64,7 @@
                 </ResourceDictionary>
             </TabView.Resources>
 
-            <TabViewItem Header="Files" IsClosable="False"
+            <TabViewItem Header="Files" IsClosable="False" x:Uid="/XamlStrings/FilesTab"
                          ToolTipService.ToolTip="View and extract the installed files.">
                 <TabViewItem.Content>
                     <Border Background="{ThemeResource ItemBackground}">
@@ -71,7 +73,7 @@
                 </TabViewItem.Content>
             </TabViewItem>
 
-            <TabViewItem Header="Tables" IsClosable="False"
+            <TabViewItem Header="Tables" IsClosable="False" x:Uid="/XamlStrings/TablesTab"
                          ToolTipService.ToolTip="View the contents of the installer's MSI tables.">
                 <TabViewItem.Content>
                     <Border Background="{ThemeResource ItemBackground}">

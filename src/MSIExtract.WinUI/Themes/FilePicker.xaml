@@ -29,8 +29,7 @@
                                    VerticalAlignment="Top" HorizontalTextAlignment="Start" TextWrapping="WrapWholeWords"
                                    Margin="0 4 4 0" Text="{Binding RelativeSource={RelativeSource Mode=TemplatedParent}, Path=FilePath, Converter={StaticResource FilePickerFallbackStringConverter}}" />
 
-                        <!-- The text is set in code, since WinUI XAML cannot load strings from PRI files. -->
-                        <Button Name="PART_ChooseButton" Grid.Column="3" VerticalAlignment="Top" />
+                        <Button Name="PART_ChooseButton" Grid.Column="3" VerticalAlignment="Top" x:Uid="/XamlStrings/FilePickerChooseButton" />
                     </Grid>
                 </ControlTemplate>
             </Setter.Value>
