@@ -11,7 +11,7 @@
 
   <Properties>
     <DisplayName>ms-resource:Manifest/DisplayName</DisplayName>
-    <PublisherDisplayName>ms-resource:Manifest/PublisherDisplayName</PublisherDisplayName>
+    <PublisherDisplayName>William Kent</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
 
