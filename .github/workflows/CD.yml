@@ -85,7 +85,7 @@ jobs:
                 dotnet restore --locked-mode
 
             - name: Build
-              working-directory: ./src/MSIExtract
+              working-directory: ./src/MSIExtract.WinUI
               run: |
                 dotnet publish -c Release `
                   /p:Platform=x64 /p:GenerateAppxPackageOnBuild=true /p:PublicRelease=true
@@ -104,7 +104,7 @@ jobs:
             - name: Generate SBOM
               uses: anchore/sbom-action@v0
               with:
-                path: bin/MSIExtract/ARM64/Release
+                path: bin/MSIExtract.WinUI/ARM64/Release
                 output-file: bin/MSIExtract.spdx.json
 
             - name: Upload Release Assets
@@ -115,11 +115,11 @@ jobs:
                 tag_name: ${{ github.ref_name }}
                 files: |
                   bin/MSIExtract.spdx.json
-                  bin/AppxPackages/MSIViewer_${{ steps.update_version.outputs.version }}.msixupload
+                  bin/AppxPackages/MSIViewer.WinUI_${{ steps.update_version.outputs.version }}.msixupload
 
             - name: Attest Build
               uses: actions/attest@v4.2.2
               with:
                 subject-path: |
-                  bin/AppxPackages/MSIViewer_${{ steps.update_version.outputs.version }}.msixupload
+                  bin/AppxPackages/MSIViewer.WinUI_${{ steps.update_version.outputs.version }}.msixupload
                 sbom-path: bin/MSIExtract.spdx.json
