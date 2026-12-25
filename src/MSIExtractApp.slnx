@@ -23,10 +23,6 @@
     <File Path="../Directory.Build.targets" />
     <File Path="../nuget.config" />
   </Folder>
-  <Project Path="AcrylicWindow/AcrylicWindow.csproj">
-    <Platform Solution="*|ARM64" Project="ARM64" />
-    <Platform Solution="*|x64" Project="x64" />
-  </Project>
   <Project Path="LessIO/LessIO.csproj">
     <Platform Solution="*|ARM64" Project="ARM64" />
   </Project>
@@ -40,11 +36,6 @@
     <Platform Solution="*|x64" Project="x64" />
     <Deploy />
   </Project>
-  <Project Path="MSIExtract/MSIExtract.csproj">
-    <Platform Solution="*|ARM64" Project="ARM64" />
-    <Platform Solution="*|x64" Project="x64" />
-    <Deploy Solution="Debug|ARM64" />
-  </Project>
   <Project Path="ShellCommandLib/ShellCommandLib.csproj">
     <Platform Solution="*|ARM64" Project="ARM64" />
     <Platform Solution="*|x64" Project="x64" />
@@ -52,9 +43,6 @@
   <Project Path="Shmuelie.WinRTServer/Shmuelie.WinRTServer.csproj">
     <Platform Solution="*|ARM64" Project="ARM64" />
     <Platform Solution="*|x64" Project="x64" />
-  </Project>
-  <Project Path="TaskDialog/TaskDialog.csproj">
-    <Platform Solution="*|ARM64" Project="ARM64" />
   </Project>
   <Project Path="WixToolset.Dtf.Compression.Cab/WixToolset.Dtf.Compression.Cab.csproj">
     <Platform Solution="*|ARM64" Project="ARM64" />
