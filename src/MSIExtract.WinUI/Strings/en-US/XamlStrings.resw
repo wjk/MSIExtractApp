@@ -211,7 +211,7 @@
     <value>E</value>
   </data>
   <data name="AboutDialog.CloseButtonText" xml:space="preserve">
-    <value>About MSI Viewer</value>
+    <value>OK</value>
   </data>
   <data name="AboutDialogCopyrightText.Text" xml:space="preserve">
     <value>Copyright © 2019-2026 William Kent. Licensed under the MIT License.</value>
@@ -221,5 +221,8 @@
   </data>
   <data name="AboutDialogTPNLink.Content" xml:space="preserve">
     <value>Third-Party Notices</value>
+  </data>
+  <data name="AboutDialog.Title" xml:space="preserve">
+    <value>About MSI Viewer</value>
   </data>
 </root>
