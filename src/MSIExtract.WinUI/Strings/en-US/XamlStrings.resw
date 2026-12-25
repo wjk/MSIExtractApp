@@ -172,13 +172,13 @@
     <value>Choose...</value>
   </data>
   <data name="FilesTab.Header" xml:space="preserve">
-    <value>Files:</value>
+    <value>Files</value>
   </data>
   <data name="FilesTab.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
     <value>View and extract the installed files.</value>
   </data>
   <data name="TablesTab.Header" xml:space="preserve">
-    <value>Tables:</value>
+    <value>Tables</value>
   </data>
   <data name="TablesTab.[using:Microsoft.UI.Xaml.Controls]ToolTipService.ToolTip" xml:space="preserve">
     <value>View the contents of the installer's MSI tables.</value>
