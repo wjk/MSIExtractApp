@@ -115,11 +115,11 @@ jobs:
                 tag_name: ${{ github.ref_name }}
                 files: |
                   bin/MSIExtract.spdx.json
-                  bin/AppxPackages/MSIViewer.WinUI_${{ steps.update_version.outputs.version }}.msixupload
+                  bin/AppxPackages/MSIViewer_${{ steps.update_version.outputs.version }}.msixupload
 
             - name: Attest Build
               uses: actions/attest@v4.2.2
               with:
                 subject-path: |
-                  bin/AppxPackages/MSIViewer.WinUI_${{ steps.update_version.outputs.version }}.msixupload
+                  bin/AppxPackages/MSIViewer_${{ steps.update_version.outputs.version }}.msixupload
                 sbom-path: bin/MSIExtract.spdx.json
